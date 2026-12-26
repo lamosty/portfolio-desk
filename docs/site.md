@@ -162,4 +162,5 @@ for this web process; do not run another web process with it. No credential file
 needed by this price adapter.
 
 `web/calendar.json` is a sample schedule whose last listed event is 9 December 2026;
-refresh it yourself before relying on future calendar coverage.
+refresh it yourself before relying on future calendar coverage. The demo never reads it: it makes
+up its own dates in its data folder.

@@ -40,6 +40,8 @@ export class SharedPrices {
   constructor(private poll: (signal: AbortSignal) => Promise<SitePrice[]>, private interval = 10_000, private readSaved:()=>SitePrice[]=()=>[]) {}
   /** Read only the existing shared observations; never subscribe or poll. */
   savedRows():SitePrice[] { return this.readSaved().map(row=>({...row})); }
+  /** One read without a subscriber, for the demo, whose first visit should already have every price. */
+  async readOnce() { await this.poll(new AbortController().signal).catch(()=>[]); }
   subscribe(client: (rows: SitePrice[]) => void) {
     this.clients.add(client);
     if (this.clients.size === 1) { this.generation++; void this.tick(this.generation); }
@@ -245,19 +247,20 @@ export function createSitePrices(account: () => Promise<{ holdings: { symbol: st
     const first = ["QQQ", "EURUSD=X", ...acct.holdings.map(h => h.option?.underlying ?? h.symbol), ...loadLevelsForRead().levels.map(l => l.symbol), ...TAPE_ROWS.flatMap(r => [r.realSymbol, r.futuresSymbol])];
     const rank = (symbol: string) => { const i = first.indexOf(symbol); return i < 0 ? first.length : i; };
     const now = new Date().toISOString(), open = equityHours(now), all = [...targets.values()].sort((a, b) => rank(a.symbol) - rank(b.symbol));
-    const snapshots = all.flatMap(target => {
+    const snapshots = all.flatMap((target): SitePrice[] => {
       if (target.crypto && process.env.DESK_DEMO !== '1') { const previous = retained.get(target.symbol); return previous ? [{ ...previous, label: "Snapshot" as const }] : []; }
       const history = target.continuous ? realHistory(target.symbol)?.bars??[] : withCachedData(() => bars(target.symbol)), last = history.at(-1), prev = history.at(-2);
       // A cached US lookalike must not price a foreign holding.
       if (!last || target.currency !== (last.provenance?.currency ?? "USD")) return [];
-      return [{ ...target, price: last.close, at: new Date(sessionInstant(last.date, usRegularCloseMinute(last.date) ?? 960)).toISOString(), source: last.provenance?.source === "local-history-unknown" ? "Saved close" : last.provenance?.source ?? "Saved close", label: "Snapshot" as const,
+      const at = new Date(sessionInstant(last.date, usRegularCloseMinute(last.date) ?? 960)).toISOString();
+      // The demo has no feed: its last bar is its price, and the bar before it the close it moved from.
+      // Every row names that day as its close, so a repaint keeps the move the page was served with.
+      if (process.env.DESK_DEMO === "1") return prev ? [{ ...target, price: last.close, at: target.continuous && target.symbol !== "^TNX" ? now : at, source: "Synthetic", label: "Synthetic" as const,
+        previousClose: prev.close, previousCloseDate: prev.date, quoteDay: last.date, changePct: (last.close / prev.close - 1) * 100, closeChangePct: (last.close / prev.close - 1) * 100, ...(at <= now ? { sessionClose: last.date } : {}) }] : [];
+      return [{ ...target, price: last.close, at, source: last.provenance?.source === "local-history-unknown" ? "Saved close" : last.provenance?.source ?? "Saved close", label: "Snapshot" as const,
         previousClose:last.close,previousCloseDate:last.date,quoteDay:last.date, ...(prev && prev.close > 0 ? { changePct: (last.close / prev.close - 1) * 100,closeChangePct:(last.close / prev.close - 1) * 100 } : {}) }];
     });
-    if (process.env.DESK_DEMO === "1") { const demoRows=snapshots.map(p=>{
-      const target=targets.get(p.symbol);if(!target?.continuous||p.symbol==='^TNX')return p;
-      const move=p.symbol==='NQ=F'?-1.6:p.symbol==='ES=F'?-.8:.2;
-      return {...p,price:p.price*(1+move/100),previousClose:p.price,changePct:move,at:now,quoteDay:nyDay(now),source:"Synthetic",label:"Synthetic" as const};
-    }).map(p => ({ ...p, source: "Synthetic", label: "Synthetic" as const }));retained.clear();for(const p of demoRows)retained.set(p.symbol,p);return demoRows; }
+    if (process.env.DESK_DEMO === "1") { retained.clear(); for (const row of snapshots) retained.set(row.symbol, row); return snapshots; }
     // US stock holdings too: after the bell their regular close, not an after-hours trade, is today's move.
     const closing = await collectSessionCloses(now, signal, undefined, acct.holdings.filter(h => !h.option && h.currency === "USD").map(h => h.symbol));
     return withLivePrices(async () => {

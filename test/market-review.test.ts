@@ -10,6 +10,7 @@ import {applyPrices,pricePill} from '../web/js/site-prices.js';
 test('all quote consumers share Live 90-second, Delayed 30-minute and futures 20-minute limits',()=>{
  const at='2026-10-27T12:00:00Z',p={symbol:'NQ=F',at,label:'Delayed'};
  expect(quoteAge(p,Date.parse(at)+20*60_000).current).toBe(true);
+ expect(quoteAge({...p,label:'Synthetic'},Date.parse(at)+400*86_400_000)).toMatchObject({current:true,label:'Synthetic'});
  expect(quoteAge(p,Date.parse(at)+20*60_000+1).current).toBe(false);
  for(const symbol of ['FICX','BTC-USD','EURUSD=X']) {
   expect(quoteAge({...p,symbol},Date.parse(at)+30*60_000).current).toBe(true);

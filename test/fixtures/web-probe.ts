@@ -9,7 +9,8 @@ import { withCachedData, withSymbolRefresh } from "../../src/data/access";
 const mode = process.argv[2] ?? "";
 const NativeDate = Date;
 const clock = Date.parse("2026-10-01T14:00:00Z");
-globalThis.Date = new Proxy(NativeDate, { construct: (target, args) => Reflect.construct(target, args.length ? args : [clock]), get: (target, key) => key === "now" ? () => clock : Reflect.get(target, key) });
+const FixtureDate = new Proxy(NativeDate, { construct: (target, args) => Reflect.construct(target, args.length ? args : [clock]), get: (target, key) => key === "now" ? () => clock : Reflect.get(target, key) });
+globalThis.Date = FixtureDate;
 const privateDir = mkdtempSync(join(tmpdir(), "desk-web-private-"));
 let pacingElapsed = 0;
 await withPoliteHttp({ stateDir: join(privateDir, "http-pacing"), now: () => clock + pacingElapsed, sleep: async ms => { pacingElapsed += ms; } }, async () => {
@@ -49,6 +50,9 @@ if (mode === "preloaded" || mode === "reverse") {
   process.exit(0);
 }
 const server = await startWebServer({ port: 0 });
+// The demo stops its clock at its own evening. The panels are read on that evening, as a visitor sees them;
+// the other modes add records that belong to this fixture's own moment.
+if (mode !== "panels") globalThis.Date = FixtureDate;
 const generated = process.env.DESK_DATA_DIR!;
 const root = server.url.origin;
 async function get(path: string, method = "GET", headers: Record<string, string> = {}, body?: string) {
@@ -132,6 +136,7 @@ try {
       qqq: row("QQQ").closes30 ?? null, qqqMissing: row("QQQ").missing, externalRequests };
   } else if (mode === "jobs") {
     const dir = join(generated, "logs"); mkdirSync(dir, { recursive: true });
+    rmSync(join(dir, "runs.jsonl"), { force: true }); // The demo's own runs.
     for (let n = 0; n < 55; n++) {
       const date = new Date(clock - n * 864e5).toISOString().slice(0, 10), job = n === 4 ? "legacy" : "proof";
       const start = `${date}T10:00:00Z`, end = `${date}T10:02:00Z`;

@@ -128,6 +128,6 @@ test("HTTP live-state is cache-only, redacted, complete and rejects writer reque
   const [output, errors, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
   expect(errors).toBe(""); expect(code).toBe(0);
   const r = JSON.parse(output);
-  expect(r).toMatchObject({ status: 200, cached: true, demo: true, holdings: 4, orders: 2, current: false, planned: 3,
+  expect(r).toMatchObject({ status: 200, cached: true, demo: true, holdings: 6, orders: 2, current: false, planned: 3,
     watches: 4, installationEnabled: false, allUnarmed: true, ownerMode: "active", externalRequests: 0, unchanged: true, creditsUnchanged: true, redacted: true, post: 405, foreignHost: 403 });
 }, 30000);

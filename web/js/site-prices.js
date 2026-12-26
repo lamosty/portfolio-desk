@@ -61,7 +61,8 @@ export function applyPrices(rows, root = document, clock) {
    if(section){if(!sections.has(section))sections.set(section,[]);sections.get(section).push({el,p,label,caption,current:age.current});}
   }else for(const value of el.querySelectorAll('[data-price-change]')){
    // The move is replaced only by a current quote from today; a quote past its age still dims it.
-   if(age.current&&(p.quoteDay??nyDay(p.at))===nyDay(Date.now())){value.textContent=fmtSignedPct(move);value.classList.toggle('up',move>0);value.classList.toggle('down',move<0);}
+   // A narrow column names its decimals, so a live move never outgrows the one it replaces.
+   if(age.current&&(p.quoteDay??nyDay(p.at))===nyDay(Date.now())){value.textContent=fmtSignedPct(move,value.dataset?.priceDigits?Number(value.dataset.priceDigits):undefined);value.classList.toggle('up',move>0);value.classList.toggle('down',move<0);}
    value.classList.toggle('price-old',!age.current);value.title=caption;
   }
   for (const value of el.querySelectorAll('[data-price-label]')) { value.textContent = caption; value.title = `${caption} · ${p.at}`; }
@@ -82,7 +83,7 @@ export function applyPrices(rows, root = document, clock) {
   for(const o of observations){const dot=o.el.querySelector('[data-price-exception]');if(!dot)continue;const differing=!o.current||`${o.label}/${plainSource(o.p.source)}`!==dominant||o.p.basisMismatch||o.el.dataset.priceCloseDate&&o.el.dataset.priceCloseDate!==saved;dot.hidden=!differing;dot.title=o.p.basisMismatch?'Previous settlement differs from the shown saved close; since close is unavailable.':o.label==='Snapshot'?`No new price since ${quoteStamp(o.p,timeZone)}; ${plainSource(o.p.source)}`:o.caption;}
  }
  for(const banner of root.querySelectorAll('[data-market-overnight]')){
-  const p=bySymbol.get('NQ=F');banner.hidden=!session.overnight;
+  const p=bySymbol.get('NQ=F');banner.hidden=!session.overnight||p?.label==='Synthetic';
   if(banner.hidden)continue;
   const close=root.querySelector?.('[data-price-symbol="^NDX"]')?.dataset.priceCloseDate;
   const usable=p&&quoteAge(p).current&&!p.basisMismatch&&(!close||p.quoteDay>close)&&(!close||!p.previousCloseDate||p.previousCloseDate===close);
@@ -92,7 +93,7 @@ export function applyPrices(rows, root = document, clock) {
 }
 /** The top bar says in words how old the current prices are; a closed market's number shows its own time. */
 export function pricePill(rows, connected, now = Date.now()) {
- const fresh = connected ? rows.filter(p => quoteAge(p,now).current) : [];
+ const fresh = connected ? rows.filter(p => p.label!=='Synthetic'&&quoteAge(p,now).current) : [];
  if (!fresh.length) return 'Saved prices';
  const minutes = Math.ceil(Math.max(...fresh.map(p => quoteAge(p,now).ageMs ?? 0)) / 60_000);
  const age = minutes <= 1 ? 'up to date' : `up to ${minutes} min old`;

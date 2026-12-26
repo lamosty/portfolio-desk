@@ -36,7 +36,7 @@ export function planData() {
     const row=pagePlan(p,display);return [{name:row.title,week:row.week,amountPct:row.amountPct,purchaseState:row.purchaseState,coveredThrough:row.coveredThrough,
       ...(row.pausedSince?{status:"paused",pausedSince:row.pausedSince}:{})}];
   });
-  return {events:loadEventsForWatch(undefined,config().dataDir),plan:loadPlanSteps(undefined,config().dataDir),open:{open:[],errors:[]},standingPlans:plans,warnings,calendarEvidence};
+  return {events:loadEventsForWatch(undefined,config().dataDir),plan:loadPlanSteps(undefined,config().dataDir),open:{open:[],errors:[]},standingPlans:plans,warnings,calendarEvidence:calendarEvidence()};
 }
 export function marketBookData() {
   const dir=config().dataDir;
@@ -71,7 +71,7 @@ export function marketBookData() {
 export async function deskData(tools:typeof Desk, note?:string) {
   const notes=readNotes().reverse();
   const selectedNote=note?notes.find(n=>n.file===note||`notes/${n.file}`===note)??null:null;
-  return {status:{budget:budgetStatus(),barsThrough:lastSession(),account:await safely(()=>tools.account({})),watcherPrices:'Last saved observations; process health is not inferred.'},jobs:recentJobs(config().dataDir),notes:notes.slice(0,100),selectedNote,calendarEvidence};
+  return {status:{budget:budgetStatus(),barsThrough:lastSession(),account:await safely(()=>tools.account({})),watcherPrices:'Last saved observations; process health is not inferred.'},jobs:recentJobs(config().dataDir),notes:notes.slice(0,100),selectedNote,calendarEvidence:calendarEvidence()};
 }
 
 export async function ideasData(tools:typeof Desk) {

@@ -3,6 +3,7 @@ import {breadthReadings} from '../src/calc/breadth';
 import {themeRanks} from '../src/calc/themes';
 import {refiningMargin} from '../src/data/fred';
 import {continuousHours,publicPrice,SharedPrices} from '../src/web/prices';
+import {config} from '../src/config';
 import {withLivePrices} from '../src/data/access';
 import {withPoliteHttp} from '../src/data/polite-http';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -65,10 +66,11 @@ test('continuous polling respects New York Sunday reopening and Friday close acr
  expect(tapeSession({state:'US closed',phase:'premarket',sessionOpen:'2026-10-22T13:30:00Z',sessionClose:'2026-10-22T20:00:00Z'},new Date('2026-10-22T05:40:00Z')).overnight).toBe(true);
 });
 test('Yahoo quotes retain settlement on the original scale and reject the wrong currency',async()=>{
+ const cfg=config(),sources=cfg.ownTermsSources;cfg.ownTermsSources=['yahoo'];
  const old=globalThis.fetch;globalThis.fetch=(async()=>Response.json({chart:{result:[{meta:{symbol:'CL=F',currency:'USD',regularMarketPrice:99.87,regularMarketTime:1792656299,chartPreviousClose:97.15}}]}})) as unknown as typeof fetch;
  // A private pacing folder: the installed user's Yahoo gate, shared with the level watcher, stays untouched.
  let clock=Date.now();const stateDir=mkdtempSync(join(tmpdir(),'market-density-')),isolated=<T,>(work:()=>T)=>withPoliteHttp({stateDir,now:()=>clock,sleep:async(ms:number)=>{clock+=ms;}},work);
- try{const q=await isolated(()=>withLivePrices(()=>publicPrice({symbol:'CL=F',currency:'USD'},new AbortController().signal)));expect(q?.previousClose).toBe(97.15);expect(q?.changePct).toBeCloseTo((99.87/97.15-1)*100);expect(await isolated(()=>withLivePrices(()=>publicPrice({symbol:'CL=F',currency:'EUR'},new AbortController().signal)))).toBeUndefined();}finally{globalThis.fetch=old;rmSync(stateDir,{recursive:true,force:true});}
+ try{const q=await isolated(()=>withLivePrices(()=>publicPrice({symbol:'CL=F',currency:'USD'},new AbortController().signal)));expect(q?.previousClose).toBe(97.15);expect(q?.changePct).toBeCloseTo((99.87/97.15-1)*100);expect(await isolated(()=>withLivePrices(()=>publicPrice({symbol:'CL=F',currency:'EUR'},new AbortController().signal)))).toBeUndefined();}finally{cfg.ownTermsSources=sources;globalThis.fetch=old;rmSync(stateDir,{recursive:true,force:true});}
 });
 
 test('reading the shared price observations never starts a poll and returns isolated records',()=>{

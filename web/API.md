@@ -40,7 +40,8 @@ Static files come from `web/`.
 
 For key-free screenshots: `DESK_DEMO=1 bun run src/web/server.ts`.
 This generates a fresh synthetic directory, ignores inherited data/source paths and bypasses
-IBKR. Every response identifies synthetic mode, including familiar ETF/crypto symbols.
+IBKR. The server and the pages keep the clock of the evening the data was made for
+(`src/demo-clock.ts`), so ages and dates stay right for as long as the demo runs. Every response identifies synthetic mode, including familiar ETF/crypto symbols.
 Demo and private data require separate fresh processes; a synthetic directory cannot be served as private data.
 HTTP output redacts credential values, account identifiers and private home paths, including in note/error text.
 To generate files separately: `bun run scripts/demo-data.ts <new-empty-directory>`.

@@ -6,7 +6,8 @@ import { clock, decisions, inputs, quote, installationConfig } from "./live-stat
 process.env.DESK_DEMO = "1";
 process.env.DESK_ENV_FILE = "/dev/null";
 const NativeDate = Date;
-globalThis.Date = new Proxy(NativeDate, { construct: (target, args) => Reflect.construct(target, args.length ? args : [clock]), get: (target, key) => key === "now" ? () => clock : Reflect.get(target, key) });
+const FixtureDate = new Proxy(NativeDate, { construct: (target, args) => Reflect.construct(target, args.length ? args : [clock]), get: (target, key) => key === "now" ? () => clock : Reflect.get(target, key) });
+globalThis.Date = FixtureDate;
 const nativeFetch = fetch;
 let externalRequests = 0;
 globalThis.fetch = (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
@@ -16,6 +17,8 @@ globalThis.fetch = (async (input: Parameters<typeof fetch>[0], init?: RequestIni
   throw new Error("Synthetic live-state fixture forbids external requests.");
 }) as typeof fetch;
 const server = await startWebServer({ port: 0 }), root = server.url.origin, dir = process.env.DESK_DATA_DIR!;
+// The demo stops its clock at its own evening; this fixture's records belong to its own moment.
+globalThis.Date = FixtureDate;
 const put = (name: string, value: unknown) => {
   const file = join(dir, name); mkdirSync(join(file, ".."), { recursive: true });
   writeFileSync(file, typeof value === "string" ? value : JSON.stringify(value));

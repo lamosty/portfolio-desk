@@ -29,6 +29,8 @@ export function bigMoveMultiple(change, closes) { const base=usualMove(closes);r
  * 90 seconds, Delayed 30 minutes, capped at 20 minutes for futures. A live
  * connection is not evidence that its retained last trade is still current. */
 export function quoteAge(quote, now=Date.now()) {
+ // The demo's clock stands still, so its made-up prices never age.
+ if(quote?.label==='Synthetic')return {current:true,label:'Synthetic',ageMs:0,maxAgeMs:Infinity};
  const labelLimit=quote?.label==='Live'?90_000:30*60_000;
  const maxAgeMs=Math.min(labelLimit,quote?.symbol?.endsWith('=F')?20*60_000:Infinity);
  const ageMs=Number(now)-Date.parse(quote?.at);

@@ -30,7 +30,7 @@ test("rendered panels preserve missing coverage and old dates, reject unsafe lin
 test("all six demo panels expose the same MCP calculations, synthetic account and model history", async () => {
   const r = await probe("panels");
   expect(r).toEqual({ statuses: [200, 200, 200, 200, 200, 200], demo: true, isolated: true, leaked: false,
-    holdings: 6, wealth: 7.68, wealthPoints: 65, ideas: 13, models: ["Claude / demo model", "Codex / demo model", "Codex / fictional demo", "Gemini / demo model"], sameGrades: true,
+    holdings: 6, wealth: 15.29, wealthPoints: 290, ideas: 13, models: ["Claude / demo model", "Codex / demo model", "Codex / fictional demo", "Gemini / demo model"], sameGrades: true,
     alertCount: 1, firstNote: "Fictional demand update", marketRows: 22, macroRows: 16, clusters: 4, events: 4,
     optionsRows: 4, barCount: 400, quarters: 8, terms: 3, sameSymbol: true, externalRequests: 0, credits: 0, stateWritten: false });
 });

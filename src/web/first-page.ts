@@ -79,7 +79,7 @@ export type FirstPageInputs = {
   standingPlans: ReturnType<typeof standingPlans>;
   scoreHistory: Record<string, {date:string;score:number}[]>;
   changes: ReturnType<typeof readSinceLastLook>; calendar: ReturnType<typeof mergeCalendar>;
-  calendarEvidence: typeof calendarEvidence;
+  calendarEvidence: ReturnType<typeof calendarEvidence>;
   performance: ReturnType<typeof portfolioPerformance> | null;
   market: Awaited<ReturnType<Tools["market"]>> | null;
   prices: SitePrice[]; histories: Record<string,{date:string;close:number}[]>;
@@ -849,7 +849,7 @@ export async function loadFirstPageInputs(tools:Tools,now:Date|string|number=new
     };
 
     return {book,chapters,plan:planSteps,open:open.open,labels:labels.labels,levels:levels.levels,switches:switches.switch,ideas,openIdeas,cards,account,accountSnapshot,
-      accountStatement:flexPositions(),standingPlans:standing,scoreHistory,changes:readSinceLastLook({since:previousUSClose(ms).at,account:account??undefined,now:ms}),calendar,calendarEvidence,
+      accountStatement:flexPositions(),standingPlans:standing,scoreHistory,changes:readSinceLastLook({since:previousUSClose(ms).at,account:account??undefined,now:ms}),calendar,calendarEvidence:calendarEvidence(),
       performance:await safe(()=>portfolioPerformance(),null,"Returns",["returns"]),market,prices:[...priceMap.values()],histories,euroCloses:await safe(()=>statementEuroRates(),[],"Euro closes",["returns"]),names,ask:readFirstPageAnswers(cfg.dataDir),observations,
       levelState:json("level-watch-state.json"),levelStatus:json("level-watch-status.json"),priceWatch:savedPriceWatch(cfg.dataDir,ms),alarmDelivery:alarmDeliverySummary(readJournal(cfg.dataDir),ms),
       bitcoinReading:readSupplementalReading(join(cfg.dataDir,"btc-reading.json")),displayedRevisions,check:computeCoreAgreementCheck(cfg.dataDir,ms,at,displayedRevisions),refresh:json("account-refresh-status.json"),watchSources:await safe(()=>readWatchSources(cfg.dataDir,ms,allNotes.flatMap(n=>n.job?[{job:n.job,at:n.createdAt,title:n.title,file:n.file}]:[])),null,"Watchers",["watching"]),orderEvidence:readOrderEvidence(account?.asOf??null,ideas,planSteps,ms),choiceWords,errors:[...errors,...planErrors.map(text=>({block:"bitcoin",text}))]};

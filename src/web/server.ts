@@ -1,6 +1,7 @@
 import { existsSync, realpathSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { generateDemoData } from "../../scripts/demo-data";
+import { demoMoment, stopClock, stopClockScript } from "../demo-clock";
 import { withCachedData as runCached, withSymbolRefresh } from "../data/access";
 const withCachedData = <T>(fn: () => T) => runCached(fn, { readOnly: true });
 import { planData, marketBookData, deskData, ideasData } from "./pages-data";
@@ -61,12 +62,14 @@ async function gzipped(request: Request, response: Response) {
 /** Local, read-only HTTP view of the same exported functions used by MCP. */
 export async function startWebServer(options: { port?: number; hostname?: string; staticDir?: string } = {}) {
   const requestedHost = options.hostname ?? process.env.DESK_WEB_HOST ?? "127.0.0.1";
-  const demo = process.env.DESK_DEMO === "1";
+  const demo = process.env.DESK_DEMO === "1", evening = demo ? demoMoment() : null;
   // Do this before importing any module that reads config. An inherited private directory
   // or source path cannot accidentally supply owner data to demo screenshots.
   const previousData = process.env.DESK_DATA_DIR, previousSource = process.env.OML_DIR;
-  if (demo) {
-    process.env.DESK_DATA_DIR = generateDemoData();
+  if (evening) {
+    // Its clock stands still on the day the made-up data ends, here and in the visitor's browser.
+    stopClock(evening.getTime());
+    process.env.DESK_DATA_DIR = generateDemoData(undefined, evening);
     process.env.OML_DIR = join(process.env.DESK_DATA_DIR, "sources");
   }
   const tools = await import("../tools");
@@ -201,6 +204,7 @@ export async function startWebServer(options: { port?: number; hostname?: string
   const ask = new AskHttp(!demo && auth && site?.ask?.enabled ? new AskStore(cfg.dataDir) : null, cfg.dataDir,
     async request => !!auth && await auth.gate(request) === null, redact);
   const prices = createSitePrices(() => tools.account({}));
+  if (demo) await prices.readOnce();
   const priceStreams = new Set<() => void>();
   async function handle(request: Request) {
     const url = new URL(request.url);
@@ -232,12 +236,14 @@ export async function startWebServer(options: { port?: number; hostname?: string
     port: options.port ?? Number(process.env.DESK_WEB_PORT ?? 3000),
     async fetch(request) {
       let response = await handle(request);
-      if (demo && request.method !== "HEAD" && response.headers.get("Content-Type")?.startsWith("text/html")) {
+      if (evening && request.method !== "HEAD" && response.headers.get("Content-Type")?.startsWith("text/html")) {
         const html = await response.text();
-        const banner = '<small style="flex-basis:100%">Demo: every number here is made up.</small>';
-        const marked = html.includes('<header class="top">')
-          ? html.replace('<header class="top">', `<header class="top" style="flex-wrap:wrap">${banner}`)
-          : html.replace('</head>', '<link rel="stylesheet" href="/css/site.css"></head>').replace(/<body\b[^>]*>/, `$&<header class="top">${banner}</header>`);
+        const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "America/New_York" }).format(evening);
+        const banner = `<small style="flex-basis:100%">Demo: every number here is made up. The clock stands still at the evening of ${day}.</small>`;
+        const timed = html.replace(/<head\b[^>]*>/, head => head + stopClockScript(evening.getTime()));
+        const marked = timed.includes('<header class="top">')
+          ? timed.replace('<header class="top">', `<header class="top" style="flex-wrap:wrap">${banner}`)
+          : timed.replace('</head>', '<link rel="stylesheet" href="/css/site.css"></head>').replace(/<body\b[^>]*>/, `$&<header class="top">${banner}</header>`);
         // The banner lengthens the body, so a copied Content-Length would truncate it.
         const headers = new Headers(response.headers); headers.delete("Content-Length");
         response = new Response(marked, { status: response.status, headers });

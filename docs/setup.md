@@ -16,8 +16,10 @@ git clone https://github.com/lamosty/portfolio-desk.git portfolio-desk && cd por
 DESK_DEMO=1 DESK_WEB_PORT=4747 bun run src/web/server.ts
 ```
 
-Open <http://127.0.0.1:4747> and stop it with Ctrl+C. Each run leaves its generated folder
-(about 5 MB) in the system temp directory, including on macOS. The demo shows the dashboard;
+Open <http://127.0.0.1:4747> and stop it with Ctrl+C. The demo always shows one evening, after
+the close of the last full US trading day from Monday to Thursday, and its clock stands still there,
+so every page tells the same story whenever you start it. Each run leaves its generated folder (about 8 MB) in the system
+temp directory, including on macOS. The demo shows the dashboard;
 working with the agent needs the setup below.
 
 ## Step by step

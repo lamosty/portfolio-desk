@@ -415,7 +415,7 @@ function holdings(data) {
           <span class="first-name" title="${name} (${h.symbol})${h.option?.expiry ? ` · ends ${dayWord(h.option.expiry)}` : ''}">${issue(h, data, h.priceFreshness)}${name}</span>
           <span class="first-label ${h.label ?? ''}" title="${h.label ? `Label: ${h.label.replaceAll('-', ' ')}` : 'No label yet'}">${h.label ? '●' : '–'}</span>
           <span class="num ${stale ? 'first-dim' : ''}" title="${fmtNum(h.weightPct, 2)}% of your portfolio">${pct(h.weightPct)}</span>
-          <span class="num ${dir(h.todayPct)} ${h.priceFreshness && h.priceFreshness.state !== 'missing' && old(h.priceFreshness) ? 'first-price-old' : ''}" data-price-change title="Today ${fmtSignedPct(h.todayPct, 2)}${h.priceFreshness?.text ? ` · ${h.priceFreshness.text}` : ''}">${sign(h.todayPct)}</span>
+          <span class="num ${dir(h.todayPct)} ${h.priceFreshness && h.priceFreshness.state !== 'missing' && old(h.priceFreshness) ? 'first-price-old' : ''}" data-price-change data-price-digits="1" title="Today ${fmtSignedPct(h.todayPct, 2)}${h.priceFreshness?.text ? ` · ${h.priceFreshness.text}` : ''}">${sign(h.todayPct)}</span>
           <span class="num ${dir(h.unrealizedPct)}" title="Gain since bought ${fmtSignedPct(h.unrealizedPct, 2)}">${fmtSignedPct(h.unrealizedPct, Math.abs(h.unrealizedPct) >= 100 ? 0 : 1)}</span>
           <span class="first-inline first-holding-chart" data-first-chart="holding" data-chart-index="${i}"></span>
           <span class="first-nearest num" title="${h.nearestLine?.lineText ?? line}">${line}</span>
@@ -500,7 +500,7 @@ function far(data) {
         const stale = old(r.freshness), when = r.freshness?.asOf ? dayOf(r.freshness.asOf) : 'undated';
         const weight = r.weightPct > 0 ? `your weight ${pct(r.weightPct)}${r.weightFreshness && old(r.weightFreshness) ? ` (account ${ageIn(r.weightFreshness)})` : ''}` : r.weightPct === 0 ? 'not held' : 'your weight unknown: account not read';
         return html`<a class="first-row first-giant" data-fit-row data-row-id="${r.rowId ?? `giant:${r.symbol}`}" href="${companyHref(r.symbol)}" data-price-symbol="${r.symbol}" data-price-currency="USD" title="${[r.name, `close ${money('USD', r.close)} ${stale ? `from ${when}` : ''}`.trim(), `20 days ${sign(r.chg20d)}`, isNum(r.vsSma200) ? `against the 200-day average ${sign(r.vsSma200)}` : '', isNum(r.rvol20) ? `volume ${fmtNum(r.rvol20, 1)}× usual` : '', weight].filter(Boolean).join(' · ')}">
-        <span class="first-name">${issue(r, data, r.freshness)}${r.name}</span><span class="num ${stale ? 'first-price-old' : ''}" data-price-value>${fmtPrice(r.close)}</span>${stale ? html`<span class="num first-warn" data-price-change>${when}</span>` : html`<span class="num ${dir(r.chg1d)}" data-price-change>${sign(r.chg1d)}</span>`}<span class="num first-dim">${r.weightPct > 0 ? pct(r.weightPct) : r.weightPct === 0 ? '' : '—'}</span>
+        <span class="first-name">${issue(r, data, r.freshness)}${r.name}</span><span class="num ${stale ? 'first-price-old' : ''}" data-price-value>${fmtPrice(r.close)}</span>${stale ? html`<span class="num first-warn" data-price-change>${when}</span>` : html`<span class="num ${dir(r.chg1d)}" data-price-change data-price-digits="1">${sign(r.chg1d)}</span>`}<span class="num first-dim">${r.weightPct > 0 ? pct(r.weightPct) : r.weightPct === 0 ? '' : '—'}</span>
       </a>`;
       }), { key: 'giants', cap: 8, href: '/#market' })}
     </section>` : ''}

@@ -130,6 +130,13 @@ test("a holding keeps the server's move today unless a current quote from today 
   expect(change.textContent).toBe('−1.4%');
 });
 
+test("a live move under 1% keeps the decimals its narrow column asks for", () => {
+  const cell=(dataset?:Record<string,string>)=>({dataset,textContent:'−0.3%',title:'',classList:{toggle(){}}}),narrow=cell({priceDigits:'1'}),wide=cell({});
+  const root={querySelectorAll:(s:string)=>s==='[data-price-symbol]'?[{dataset:{priceSymbol:'FUND',priceCurrency:'EUR'},querySelectorAll:(selector:string)=>selector==='[data-price-change]'?[narrow,wide]:[]}]:[]};
+  applyPrices([{symbol:'FUND',currency:'EUR',price:736,changePct:-0.26,at:new Date().toISOString(),label:'Delayed',source:'Yahoo'}],root);
+  expect([narrow.textContent,wide.textContent]).toEqual(['−0.3%','−0.26%']);
+});
+
 test("the watcher's quotes become site prices only in their own hours, with the day's move from the dated close", () => {
   const at = (iso: string) => Date.parse(iso), obs = {
     QQQ: { price: 700, at: at("2026-10-22T19:55:00Z"), source: "marketdata" as const, previousClose: 725.2, previousCloseDate: "2026-10-21" },
