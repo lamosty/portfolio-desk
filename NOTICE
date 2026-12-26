@@ -1,0 +1,38 @@
+Portfolio Desk
+AI portfolio management you run yourself. The agents research and size every idea; you decide every trade.
+
+The source code is licensed under the MIT License in LICENSE. The following
+parts of this repository are not covered by that grant and keep their own terms:
+
+- web/fonts/: the Geist and Geist Mono fonts, copyright 2023 Vercel, in
+  collaboration with basement.studio, licensed under the SIL Open Font
+  License 1.1. The licence is in web/fonts/OFL.txt.
+  Source: https://github.com/vercel/geist-font
+  Licence text: https://openfontlicense.org/open-font-license-official-text/
+
+- test/fixtures/sec-fundamentals/: trimmed extracts of company-facts data
+  recorded from the U.S. Securities and Exchange Commission's EDGAR system,
+  kept as test inputs, with their sources in the folder's README. They hold
+  reported figures with their dates and filing details, not filing prose.
+  The SEC's data are public facts and are credited to the SEC. The SEC's
+  terms of access:
+  https://www.sec.gov/about/developer-resources and
+  https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+
+- test/fixtures/old-coin-*: recorded Bitcoin public-chain samples (raw blocks,
+  transaction records and block headers), obtained from mempool.space's
+  /api/block/<hash>/raw, /api/tx/<txid>, /api/block-height/<height> and
+  /api/block/<hash>/header endpoints. The recorded heights and hashes are
+  identified in test/old-coin-watch.test.ts. These are chain facts used as
+  parser test inputs, not invented account records or a bundled market feed.
+
+- Invented test inputs: everything in test/fixtures/sec-filing-text/ (the
+  recorded/ folder holds invented filings in EDGAR's HTML format, despite its
+  name), test/fixtures/sec-stakes/ (invented Schedule 13D and 13G filings and
+  daily-index rows in EDGAR's format) and test/fixtures/first-mover-watch/
+  (invented Gerrit change records and tracker response in the Chromium
+  project's format). Their companies, filers, people, identifiers and text
+  are fictional and are covered by the MIT License like the code.
+
+- Third-party packages installed through bun.lock are not part of this
+  repository and are used under their own licences.

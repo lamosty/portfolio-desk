@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "desk": {
+      "command": "bun",
+      "args": ["run", "--silent", "src/server.ts"]
+    }
+  }
+}

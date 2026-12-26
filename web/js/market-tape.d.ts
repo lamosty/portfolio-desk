@@ -1,0 +1,11 @@
+export type TapeRow = {label:string;kind:'real'|'fund';realSymbol?:string;fundSymbol?:string;futuresSymbol?:string;unit:string;decimals:number;currency:string;description:string;crypto?:boolean};
+export const TAPE_GROUPS: {id:string;column:string;label:string;rows:TapeRow[]}[];
+export const TAPE_ROWS: TapeRow[];
+export const GIANTS: string[][];
+export function formatLevel(value:number|undefined,row:TapeRow):string;
+export function usualMove(closes:unknown[]):number|null;
+export function bigMoveMultiple(change:number,closes:unknown[]):number|null;
+export type TapeClock = {at?:string;date?:string;state?:string;phase?:string;sessionOpen?:string|null;sessionClose?:string|null;nextOpen?:string|null};
+export function tapeSession(clock?:TapeClock,now?:Date):{phase:string;regular:boolean;weekend:boolean;overnight:boolean;header:string};
+export function quoteAge(quote:{symbol?:string;at?:string;label?:string}|null|undefined,now?:number):{current:boolean;label:string;ageMs:number|null;maxAgeMs:number};
+export function leadershipRatios(rows:any[]):{label:string;meaning:string;aligned:boolean;asOf:string|null;chg5d:number|null;chg20d:number|null;closes30:{date:string;close:number}[]}[];

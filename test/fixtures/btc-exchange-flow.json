@@ -1,0 +1,8 @@
+{
+  "source": "invented rows in the shape of the Coin Metrics community asset-metrics answer",
+  "data": [
+    {"asset":"btc","time":"2026-11-30T00:00:00.000000000Z","FlowInExNtv":"30000.5","FlowOutExNtv":"20000.25","SplyExNtv":"2700000.5"},
+    {"asset":"btc","time":"2026-12-01T00:00:00.000000000Z","FlowInExNtv":"25000.5","FlowOutExNtv":"20000.25","SplyExNtv":"2705000.75"},
+    {"asset":"btc","time":"2026-12-02T00:00:00.000000000Z","FlowInExNtv":"24000.75","FlowOutExNtv":"19000.25","SplyExNtv":"2710000.25"}
+  ]
+}

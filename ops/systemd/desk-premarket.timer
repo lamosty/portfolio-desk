@@ -1,0 +1,13 @@
+# Market desk: weekdays at 08:30 New York time, an hour before the US open, whatever the daylight
+# saving offsets. US market holidays still run (one wasted run of about 25 data credits).
+# A missed slot (machine asleep) is skipped, not caught up.
+
+[Unit]
+Description=Market desk pre-market note, weekdays before the US open
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:30 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

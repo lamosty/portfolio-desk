@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-22",
+  "through": "2026-12-31",
+  "events": [
+    {"date":"2026-10-28","time":"14:00","timeZone":"America/New_York","title":"Federal Reserve decision","source":"https://www.federalreserve.gov/newsevents/2026-october.htm"},
+    {"date":"2026-10-29","title":"US growth, first estimate for the third quarter","sourceTime":"08:30; schedule does not label its time zone","source":"https://www.bea.gov/news/schedule/full"},
+    {"date":"2026-10-29","title":"US spending and consumer price figures","sourceTime":"08:30; schedule does not label its time zone","source":"https://www.bea.gov/news/schedule/full"},
+    {"date":"2026-10-30","time":"08:30","timeZone":"America/New_York","title":"US employment costs","source":"https://www.bls.gov/schedule/2026/10_sched.htm"},
+    {"date":"2026-11-03","time":"10:00","timeZone":"America/New_York","title":"US job openings","source":"https://www.bls.gov/schedule/2026/11_sched.htm"},
+    {"date":"2026-11-06","time":"08:30","timeZone":"America/New_York","title":"US jobs report","source":"https://www.bls.gov/schedule/2026/11_sched.htm"},
+    {"date":"2026-11-10","time":"08:30","timeZone":"America/New_York","title":"US consumer prices","source":"https://www.bls.gov/schedule/2026/11_sched.htm"},
+    {"date":"2026-11-13","time":"08:30","timeZone":"America/New_York","title":"US producer prices","source":"https://www.bls.gov/schedule/2026/11_sched.htm"},
+    {"date":"2026-11-25","title":"US growth, second estimate for the third quarter","sourceTime":"08:30; schedule does not label its time zone","source":"https://www.bea.gov/news/schedule/full"},
+    {"date":"2026-11-25","title":"US spending and consumer price figures","sourceTime":"08:30; schedule does not label its time zone","source":"https://www.bea.gov/news/schedule/full"},
+    {"date":"2026-12-09","title":"Federal Reserve decision","source":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+  ]
+}

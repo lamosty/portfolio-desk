@@ -1,0 +1,11 @@
+{
+  "companies": [
+    { "name": "Example Mobility", "aliases": ["Example Mobility LLC"], "board": { "kind": "greenhouse", "slug": "example-mobility" }, "appId": "123456789" }
+  ],
+  "autonomousEmployers": ["Example Autonomous"],
+  "warn": { "californiaPage": "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN", "texasUrl": "https://data.texas.gov/resource/8w53-c4f6.json", "cadenceDays": 7 },
+  "cpuc": { "page": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting", "entity": "Example Mobility", "carrierId": "EXAMPLE", "cadenceDays": 7 },
+  "nhtsa": { "urls": ["https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv", "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/Archive-2021-2025/SGO-2021-01_Incident_Reports_ADS.csv"], "cadenceDays": 30 },
+  "blog": { "url": "https://example.com/blog/rss.xml", "entity": "Example Mobility" },
+  "apps": { "url": "https://itunes.apple.com/us/rss/topfreeapplications/limit=200/genre=6003/json" }
+}

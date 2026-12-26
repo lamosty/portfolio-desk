@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>
+<row r="1"><c r="A1" t="inlineStr"><is><t>Fund Name:</t></is></c><c r="B1" t="inlineStr"><is><t>SPDR Synthetic ETF</t></is></c></row>
+<row r="2"><c r="A2" t="inlineStr"><is><t>Ticker Symbol:</t></is></c><c r="B2" t="inlineStr"><is><t>SYN</t></is></c></row>
+<row r="3"><c r="A3" t="inlineStr"><is><t>Holdings:</t></is></c><c r="B3" t="inlineStr"><is><t>As of 30-Sep-2026</t></is></c></row>
+<row r="4"><c r="A4" t="inlineStr"><is><t>Name</t></is></c><c r="C4" t="inlineStr"><is><t>Ticker</t></is></c><c r="G4" t="inlineStr"><is><t>Weight</t></is></c></row>
+<row r="5"><c r="A5" t="s"><v>0</v></c><c r="C5" t="inlineStr"><is><t>TSTB</t></is></c><c r="G5"><v>0.6</v></c></row>
+<row r="6"><c r="A6" t="inlineStr"><is><t>Synthetic C Corp</t></is></c><c r="C6" t="inlineStr"><is><t>TSTC</t></is></c><c r="G6"><v>0.4</v></c></row>
+<row r="7"><c r="A7" t="inlineStr"><is><t>US DOLLAR</t></is></c><c r="C7" t="inlineStr"><is><t>USD</t></is></c><c r="G7"><v>0</v></c></row>
+</sheetData></worksheet>

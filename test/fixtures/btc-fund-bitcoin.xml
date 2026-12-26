@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:gaap="http://fasb.org/us-gaap/2025" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
+  <xbrli:context id="bitcoin"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001852317</xbrli:identifier><xbrli:segment><xbrldi:typedMember dimension="gaap:InvestmentIdentifierAxis"><gaap:limitedToken.domain>Investment in bitcoin, Global Bitcoin</gaap:limitedToken.domain></xbrldi:typedMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:instant>2025-09-30</xbrli:instant></xbrli:period></xbrli:context>
+  <xbrli:context id="other"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001852317</xbrli:identifier><xbrli:segment><xbrldi:typedMember dimension="gaap:InvestmentIdentifierAxis"><gaap:limitedToken.domain>Investment in other assets</gaap:limitedToken.domain></xbrldi:typedMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:instant>2025-09-30</xbrli:instant></xbrli:period></xbrli:context>
+  <xbrli:unit id="shares"><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="dollars"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+  <gaap:InvestmentOwnedBalanceShares contextRef="other" unitRef="shares" decimals="0">9000</gaap:InvestmentOwnedBalanceShares>
+  <gaap:InvestmentOwnedBalanceShares contextRef="bitcoin" unitRef="shares" decimals="0">250</gaap:InvestmentOwnedBalanceShares>
+</xbrli:xbrl>

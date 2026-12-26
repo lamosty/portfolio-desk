@@ -1,0 +1,99 @@
+<edgarSubmission xmlns:com="http://www.sec.gov/edgar/common">
+<headerData><submissionType>SCHEDULE 13G/A</submissionType><filerInfo><filer><filerCredentials><cik>0009999213</cik></filerCredentials></filer></filerInfo></headerData>
+<formData>
+<coverPageHeader><amendmentNo>1</amendmentNo><securitiesClassTitle>Common Stock, $0.00001 par value per share</securitiesClassTitle><eventDateRequiresFilingThisStatement>09/25/2026</eventDateRequiresFilingThisStatement><issuerInfo>
+        <issuerCik>0009999212</issuerCik>
+        <issuerName>Reedloom Fabrics, Inc.</issuerName>
+        <issuerCusips>
+          <issuerCusipNumber>999FC1039</issuerCusipNumber>
+        </issuerCusips>
+      </issuerInfo></coverPageHeader>
+<coverPageHeaderReportingPersonDetails>
+      <reportingPersonName>Lunefield Loom Fund a.s.</reportingPersonName>
+      <citizenshipOrOrganization>2N</citizenshipOrOrganization>
+      <reportingPersonBeneficiallyOwnedNumberOfShares>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>21800000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>21800000.00</sharedDispositivePower>
+      </reportingPersonBeneficiallyOwnedNumberOfShares>
+      <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>21800000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+      <aggregateAmountExcludesCertainSharesFlag>N</aggregateAmountExcludesCertainSharesFlag>
+      <classPercent>10.9</classPercent>
+      <typeOfReportingPerson>CO</typeOfReportingPerson>
+    </coverPageHeaderReportingPersonDetails>
+<coverPageHeaderReportingPersonDetails>
+      <reportingPersonName>Lunefield Fund Services a.s.</reportingPersonName>
+      <citizenshipOrOrganization>2N</citizenshipOrOrganization>
+      <reportingPersonBeneficiallyOwnedNumberOfShares>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>21800000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>21800000.00</sharedDispositivePower>
+      </reportingPersonBeneficiallyOwnedNumberOfShares>
+      <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>21800000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+      <aggregateAmountExcludesCertainSharesFlag>N</aggregateAmountExcludesCertainSharesFlag>
+      <classPercent>10.9</classPercent>
+      <typeOfReportingPerson>CO</typeOfReportingPerson>
+    </coverPageHeaderReportingPersonDetails>
+<coverPageHeaderReportingPersonDetails>
+      <reportingPersonName>LUNEFIELD CAPITAL SE</reportingPersonName>
+      <citizenshipOrOrganization>2N</citizenshipOrOrganization>
+      <reportingPersonBeneficiallyOwnedNumberOfShares>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>21800000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>21800000.00</sharedDispositivePower>
+      </reportingPersonBeneficiallyOwnedNumberOfShares>
+      <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>21800000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+      <aggregateAmountExcludesCertainSharesFlag>N</aggregateAmountExcludesCertainSharesFlag>
+      <classPercent>10.9</classPercent>
+      <typeOfReportingPerson>HC</typeOfReportingPerson>
+      <typeOfReportingPerson>OO</typeOfReportingPerson>
+    </coverPageHeaderReportingPersonDetails>
+<coverPageHeaderReportingPersonDetails>
+      <reportingPersonName>Nira Penn</reportingPersonName>
+      <citizenshipOrOrganization>2N</citizenshipOrOrganization>
+      <reportingPersonBeneficiallyOwnedNumberOfShares>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>21800000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>21800000.00</sharedDispositivePower>
+      </reportingPersonBeneficiallyOwnedNumberOfShares>
+      <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>21800000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+      <aggregateAmountExcludesCertainSharesFlag>N</aggregateAmountExcludesCertainSharesFlag>
+      <classPercent>10.9</classPercent>
+      <typeOfReportingPerson>HC</typeOfReportingPerson>
+      <typeOfReportingPerson>IN</typeOfReportingPerson>
+    </coverPageHeaderReportingPersonDetails>
+<coverPageHeaderReportingPersonDetails>
+      <reportingPersonName>Toma Kelm</reportingPersonName>
+      <citizenshipOrOrganization>2N</citizenshipOrOrganization>
+      <reportingPersonBeneficiallyOwnedNumberOfShares>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>21800000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>21800000.00</sharedDispositivePower>
+      </reportingPersonBeneficiallyOwnedNumberOfShares>
+      <reportingPersonBeneficiallyOwnedAggregateNumberOfShares>21800000.00</reportingPersonBeneficiallyOwnedAggregateNumberOfShares>
+      <aggregateAmountExcludesCertainSharesFlag>N</aggregateAmountExcludesCertainSharesFlag>
+      <classPercent>10.9</classPercent>
+      <typeOfReportingPerson>HC</typeOfReportingPerson>
+      <typeOfReportingPerson>IN</typeOfReportingPerson>
+    </coverPageHeaderReportingPersonDetails>
+<items>
+<item4>
+  <amountBeneficiallyOwned>Lunefield Loom Fund owns 21,800,000 shares. Its manager, their parent and both directors report the same block because they share voting and disposal decisions.</amountBeneficiallyOwned>
+  <classPercent>Each person reports 10.9% of the 200 million shares outstanding on September 25.</classPercent>
+  <numberOfSharesPersonHas>
+    <solePowerOrDirectToVote>No individual votes alone.</solePowerOrDirectToVote>
+    <sharedPowerOrDirectToVote>All 21,800,000 shares carry shared votes.</sharedPowerOrDirectToVote>
+    <solePowerOrDirectToDispose>No individual may sell alone.</solePowerOrDirectToDispose>
+    <sharedPowerOrDirectToDispose>The group decides together on sales of all 21,800,000 shares.</sharedPowerOrDirectToDispose>
+  </numberOfSharesPersonHas>
+</item4>
+<item5>
+  <notApplicableFlag>Y</notApplicableFlag>
+</item5>
+</items>
+</formData></edgarSubmission>

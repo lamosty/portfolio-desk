@@ -1,0 +1,12 @@
+Description: Synthetic SEC quarterly master index
+CIK|Company Name|Form Type|Date Filed|Filename
+101|Synthetic Company|4|2025-01-16|edgar/data/101/0000000101-25-000001.txt
+301|Synthetic Owner|4|2025-01-16|edgar/data/101/0000000101-25-000001.txt
+101|Synthetic Company|4|2025-01-14|edgar/data/101/0000000101-25-000002.txt
+101|Synthetic Company|4|2025-01-15|edgar/data/101/0000000101-25-000003.txt
+101|Synthetic Company|4|2025-01-15|edgar/data/101/0000000101-25-000004.txt
+101|Synthetic Company|4/A|2025-01-20|edgar/data/101/0000000101-25-000005.txt
+101|Synthetic Company|4|2025-01-26|edgar/data/101/0000000101-25-000006.txt
+101|Synthetic Filer, Different Issuer|4|2025-01-18|edgar/data/101/0000000101-25-000007.txt
+101|Synthetic Company|4|2025-01-17|edgar/data/101/0000000101-25-000008.txt
+101|Synthetic Company|5|2025-01-30|edgar/data/101/0000000101-25-000009.txt

@@ -1,0 +1,6 @@
+<SEC-DOCUMENT>synthetic
+<DOCUMENT><TYPE>4
+<FILENAME>synthetic.xml
+<TEXT><XML>
+<ownershipDocument><documentType>4</documentType><issuer><issuerCik>999</issuerCik><issuerName>Synthetic Company</issuerName><issuerTradingSymbol>TSTA</issuerTradingSymbol></issuer><reportingOwner><reportingOwnerId><rptOwnerCik>401</rptOwnerCik><rptOwnerName>Synthetic Buyer 401</rptOwnerName></reportingOwnerId><reportingOwnerRelationship><isDirector>1</isDirector></reportingOwnerRelationship></reportingOwner><nonDerivativeTransaction><securityTitle><value>Common Stock</value></securityTitle><transactionDate><value>2025-01-16</value></transactionDate><transactionCode>P</transactionCode><transactionShares><value>20</value></transactionShares><transactionPricePerShare><value>5</value></transactionPricePerShare><transactionAcquiredDisposedCode><value>A</value></transactionAcquiredDisposedCode></nonDerivativeTransaction></ownershipDocument>
+</XML></TEXT></DOCUMENT></SEC-DOCUMENT>

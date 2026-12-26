@@ -1,0 +1,9 @@
+{
+  "description": "Recorded TWS callback layouts, with synthetic symbols, prices, counts and dates; no account data. Stock live ticks and absent option fields mirror the live probe; complete option computations exercise the documented callback.",
+  "stock": [[1, 99], [2, 101], [4, 100], [9, 98]],
+  "option": [[1, 2], [2, 4], [4, 3]],
+  "sizes": [[0, 10], [3, 12], [8, 25], [27, 40], [29, 25]],
+  "model": [13, 0, 0.25, 0.5, 3, 0, 0.02, 0.1, -1, 100],
+  "daily": [["20260929", 98, 101, 97, 100, 50], ["20260930", 100, -1, -1, 102, -1]],
+  "minute": [["1790775000", 99, 101, 98, 100, 10], ["1790775060", 100, 102, 99, 101, 20]]
+}

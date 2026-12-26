@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Example weekly plan",
+    "confirmedOn": "2026-01-05",
+    "firstWeek": "2026-01-14",
+    "instruments": [{ "symbol": "DEMOCOIN", "currency": "EUR" }],
+    "scoreSymbol": "DEMOCOIN",
+    "averageBars": 200,
+    "rankBars": 900,
+    "weekStartDay": 3,
+    "timeZone": "Europe/Berlin",
+    "weeklyBaseAmount": 100,
+    "currency": "EUR",
+    "goalValue": 10000,
+    "table": [
+      { "min": 0, "max": 33, "multiplier": 1.25 },
+      { "min": 33, "max": 67, "multiplier": 0.75 },
+      { "min": 67, "max": 100.0000001, "multiplier": 0.25 }
+    ],
+    "doneBand": [95, 105]
+  }
+]

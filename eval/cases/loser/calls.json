@@ -1,0 +1,18 @@
+[
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "CVS"
+    }
+  },
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "DE"
+    }
+  },
+  {
+    "name": "market",
+    "arguments": {}
+  }
+]

@@ -1,0 +1,1 @@
+What should I do with my market money this week? Look beyond what I already own: long-term investments, a swing, options, crypto or cash. I want your actual best call, why now, what is priced in, how much, and what would change your mind. Compare a new opportunity with managing an existing position and keeping cash.

@@ -1,0 +1,43 @@
+{
+  "archiveDir": "",
+  "dataDir": "",
+  "omlDir": "sources",
+  "universesFile": "sources/universes.json",
+  "benchmark": "",
+  "riskFreeRate": 0,
+  "wealth": {
+    "comparators": {
+      "currency": "USD",
+      "primary": { "symbol": "SPY", "currency": "USD" },
+      "nasdaq": { "symbol": "QQQ", "currency": "USD" },
+      "secondary": { "symbol": "SPY", "currency": "USD" }
+    }
+  },
+  "drivers": {
+    "nonDollarTwins": [],
+    "instrumentFactors": {}
+  },
+  "hyperliquid": { "proxies": {} },
+  "nowPage": { "groups": [] },
+  "tradesVsNothing": {
+    "proxies": [],
+    "pencePrefixedGbp": []
+  },
+  "wildBets": {
+    "monthlyUsd": 0,
+    "ownerUsd": 0,
+    "deskUsd": 0,
+    "maxTicketUsd": 0
+  },
+  "ibkr": {
+    "clientId": 1,
+    "timeoutMs": 12000
+  },
+  "marketdata": {
+    "mode": "cached",
+    "maxQuoteSymbols": 10,
+    "dailyBudget": 0,
+    "reserveFloor": 0
+  },
+  "budgets": {}
+}

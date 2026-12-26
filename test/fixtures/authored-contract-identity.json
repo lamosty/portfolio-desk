@@ -1,0 +1,78 @@
+{
+  "source": "ibkr_contract_details",
+  "observedAt": "2026-10-05T14:12:34.567Z",
+  "underlyings": [
+    {
+      "contract": {
+        "symbol": "ZZQX",
+        "secType": "STK",
+        "strike": 0,
+        "currency": "USD",
+        "localSymbol": "ZZQX",
+        "tradingClass": "NMS",
+        "conId": 41201,
+        "multiplier": 0,
+        "primaryExch": "NASDAQ"
+      },
+      "stockType": "COMMON",
+      "underConId": 0,
+      "underSymbol": "",
+      "underSecType": "",
+      "realExpirationDate": ""
+    }
+  ],
+  "definitions": [
+    {
+      "underConId": 41201,
+      "tradingClass": "ZZQX",
+      "multiplier": 100,
+      "expirations": [
+        "20261009",
+        "20261016",
+        "20261023"
+      ]
+    }
+  ],
+  "option": {
+    "contract": {
+      "symbol": "ZZQX",
+      "secType": "OPT",
+      "lastTradeDateOrContractMonth": "20261009 16:00:00 US/Eastern",
+      "strike": 100,
+      "right": "C",
+      "currency": "USD",
+      "localSymbol": "ZZQX  261009C00100000",
+      "tradingClass": "ZZQX",
+      "conId": 51201,
+      "multiplier": 100,
+      "primaryExch": ""
+    },
+    "stockType": "",
+    "underConId": 41201,
+    "underSymbol": "ZZQX",
+    "underSecType": "STK",
+    "realExpirationDate": "20261009"
+  },
+  "optionAlternatives": [
+    {
+      "contract": {
+        "symbol": "ZZQX",
+        "secType": "OPT",
+        "lastTradeDateOrContractMonth": "20261009 16:00:00 US/Eastern",
+        "strike": 100,
+        "right": "C",
+        "currency": "USD",
+        "localSymbol": "ZZQX  261009C00100000",
+        "tradingClass": "ZZQX",
+        "conId": 51201,
+        "multiplier": 100,
+        "primaryExch": ""
+      },
+      "stockType": "",
+      "underConId": 41201,
+      "underSymbol": "ZZQX",
+      "underSecType": "STK",
+      "realExpirationDate": "20261009"
+    }
+  ]
+}

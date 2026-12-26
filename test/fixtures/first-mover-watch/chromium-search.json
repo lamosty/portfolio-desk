@@ -1,0 +1,38 @@
+)]}'
+[
+ {
+  "_number": 9900201,
+  "project": "chromium/src",
+  "branch": "main",
+  "change_id": "Ib2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+  "subject": "Synthetic cache written before marker",
+  "status": "NEW",
+  "created": "2026-11-21 17:09:44.000000000",
+  "current_revision": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+  "revisions": {
+   "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4": {
+    "commit": {
+     "message": "Synthetic cache written before marker\n\nInvented fixture text for parsing a multi-change search response.\nNo external commit message is reproduced.\n\nBug: 900002001\nChange-Id: Ib2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+    }
+   }
+  }
+ },
+ {
+  "_number": 9900202,
+  "project": "chromium/src",
+  "branch": "main",
+  "change_id": "Ic3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+  "subject": "Synthetic test format enabled",
+  "status": "MERGED",
+  "created": "2026-11-21 05:02:49.000000000",
+  "submitted": "2026-11-21 14:14:08.000000000",
+  "current_revision": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+  "revisions": {
+   "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5": {
+    "commit": {
+     "message": "Synthetic test format enabled\n\nInvented fixture text for parsing a multi-change search response.\nNo external commit message is reproduced.\n\nBug: 900002002\nChange-Id: Ic3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+    }
+   }
+  }
+ }
+]

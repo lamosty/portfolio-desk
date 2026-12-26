@@ -1,0 +1,13 @@
+[Unit]
+Description=Check agreed price levels every five minutes, 07:00 to 23:00
+
+[Timer]
+OnCalendar=*-*-* 07..22:00/5:00
+OnCalendar=*-*-* 23:00:00
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=desk-level-watch.service
+
+[Install]
+WantedBy=timers.target

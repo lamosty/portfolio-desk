@@ -1,0 +1,21 @@
+)]}'
+[
+  {
+    "_number": 8951881,
+    "project": "chromium/src",
+    "branch": "main",
+    "change_id": "I8951881",
+    "subject": "Resolve merge conflict",
+    "status": "ABANDONED",
+    "created": "2026-12-11 05:40:00.000000000",
+    "current_revision": "1111111111111111111111111111111111111111",
+    "revisions": {
+      "1111111111111111111111111111111111111111": {
+        "commit": {
+          "parents": [{ "commit": "2222222222222222222222222222222222222222" }],
+          "message": "Resolve merge conflict\n\n[Imported commit text omitted]\nML-DSA key rotation\n\nBug: 100001,100002\n(cherry picked from commit 3333333333333333333333333333333333333333)\n\n[More imported commit text omitted]\n\nBug: 100003,100004\nChange-Id: I8951881\n"
+        }
+      }
+    }
+  }
+]

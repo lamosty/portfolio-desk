@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <category term="wallstreetbets" label="r/wallstreetbets" />
+  <updated>2026-10-19T19:00:00+00:00</updated>
+  <icon>https://www.reddit.com/favicon.ico</icon>
+  <id>synthetic-feed</id>
+  <link href="https://www.reddit.com/r/wallstreetbets/search.rss" rel="self" />
+  <link href="https://www.reddit.com/r/wallstreetbets/" />
+  <subtitle>Authored fixture, not actual Reddit posts.</subtitle>
+  <title>Synthetic search response</title>
+  <entry>
+    <author>
+      <name>/u/fixture_cedar</name>
+      <uri>https://www.reddit.com/user/fixture_cedar</uri>
+    </author>
+    <category term="wallstreetbets" label="r/wallstreetbets" />
+    <content type="html">&lt;p&gt;Invented balance sheet &amp;amp; pretend cash.&lt;br/&gt;A fictional example, with no company match.&lt;/p&gt;</content>
+    <id>t3_fixture001</id>
+    <thumbnail url="https://images.example.org/synthetic.png" />
+    <link href="https://www.reddit.com/r/wallstreetbets/comments/fixture001/synthetic_fixture/" />
+    <updated>2026-10-19T19:00:00+00:00</updated>
+    <published>2026-10-16T18:10:00+00:00</published>
+    <title>Paper rocket test 🚀</title>
+  </entry>
+  <entry>
+    <author>
+      <name>/u/fixture_maple</name>
+      <uri>https://www.reddit.com/user/fixture_maple</uri>
+    </author>
+    <category term="wallstreetbets" label="r/wallstreetbets" />
+    <content type="html">&lt;p&gt;A ficc flip describes this invented exercise. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. This fictional paragraph tests excerpt clipping and contains no market claim. &lt;/p&gt;</content>
+    <id>t3_fixture002</id>
+    <thumbnail url="https://images.example.org/synthetic.png" />
+    <link href="https://www.reddit.com/r/wallstreetbets/comments/fixture002/synthetic_fixture/" />
+    <updated>2026-10-19T19:00:00+00:00</updated>
+    <published>2026-10-14T09:05:00+00:00</published>
+    <title>A ficc flip in a paper portfolio</title>
+  </entry>
+  <entry>
+    <author>
+      <name>/u/fixture_birch</name>
+      <uri>https://www.reddit.com/user/fixture_birch</uri>
+    </author>
+    <category term="wallstreetbets" label="r/wallstreetbets" />
+    <content type="html">&lt;p&gt;FICX appears solely to exercise ticker matching. These numbers and opinions are invented.&lt;/p&gt;</content>
+    <id>t3_fixture003</id>
+    <link href="https://www.reddit.com/r/wallstreetbets/comments/fixture003/synthetic_fixture/" />
+    <updated>2026-10-19T19:00:00+00:00</updated>
+    <published>2026-10-05T10:20:00+00:00</published>
+    <title>FICX sandbox valuation notes</title>
+  </entry>
+</feed>

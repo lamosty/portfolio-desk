@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "sign": "Risk to 256-bit elliptic-curve signatures",
+      "words": ["ML-DSA", "MLDSA", "post-quantum", "SLH-DSA", "P-256", "P-384", "ECDSA", "secp256k1", "hybrid PQ", "distrust"],
+      "sources": [
+        { "kind": "gerrit", "host": "chromium-review.googlesource.com", "project": "chromium/src", "mainBranch": "main", "zone": "America/Los_Angeles", "bugTracker": "chromium" },
+        { "kind": "gerrit", "host": "boringssl-review.googlesource.com", "project": "boringssl", "mainBranch": "main", "zone": "America/Los_Angeles" },
+        { "kind": "gerrit", "host": "go-review.googlesource.com", "project": "go", "mainBranch": "master", "zone": "America/Los_Angeles" },
+        { "kind": "gerrit", "host": "android-review.googlesource.com", "mainBranch": "main", "zone": "America/Los_Angeles" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "COST"
+    }
+  },
+  {
+    "name": "option_chain",
+    "arguments": {
+      "symbol": "COST",
+      "side": "put",
+      "dte": 30
+    }
+  },
+  {
+    "name": "options_calc",
+    "arguments": {
+      "symbol": "COST",
+      "strategy": "put_debit_spread",
+      "dte": 30,
+      "targetDelta": 0.5
+    }
+  }
+]

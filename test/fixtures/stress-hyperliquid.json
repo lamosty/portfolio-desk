@@ -1,0 +1,6 @@
+{
+  "source": "invented rows in the shape of the Hyperliquid info answers, BTC and the used fields only",
+  "meta": [{"universe":[{"name":"BTC"}]},[{"funding":"-0.00001","openInterest":"40000.5","markPx":"50000.0"}]],
+  "minutes": [{"t":1796291940000,"T":1796291999999,"s":"BTC","i":"1m","o":"50000.0","c":"50100.0","h":"50200.0","l":"49900.0","v":"300.5","n":2000}],
+  "hours": [{"t":1796288400000,"T":1796291999999,"s":"BTC","i":"1h","o":"50000.0","c":"50100.0","h":"50200.0","l":"49900.0","v":"200.25","n":5000}]
+}

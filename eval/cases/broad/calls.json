@@ -1,0 +1,77 @@
+[
+  {
+    "name": "macro",
+    "arguments": {}
+  },
+  {
+    "name": "market",
+    "arguments": {}
+  },
+  {
+    "name": "sectors",
+    "arguments": {
+      "limit": 8
+    }
+  },
+  {
+    "name": "scan",
+    "arguments": {
+      "preset": "leaders_pullback",
+      "limit": 8
+    }
+  },
+  {
+    "name": "scan",
+    "arguments": {
+      "preset": "laggards_turning",
+      "limit": 8
+    }
+  },
+  {
+    "name": "scan",
+    "arguments": {
+      "preset": "high_rvol",
+      "limit": 8
+    }
+  },
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "VTRS"
+    }
+  },
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "DE"
+    }
+  },
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "PEP"
+    }
+  },
+  {
+    "name": "earnings",
+    "arguments": {
+      "symbol": "VTRS"
+    }
+  },
+  {
+    "name": "earnings",
+    "arguments": {
+      "symbol": "DE"
+    }
+  },
+  {
+    "name": "quotes",
+    "arguments": {
+      "symbols": [
+        "VTRS",
+        "DE",
+        "PEP"
+      ]
+    }
+  }
+]

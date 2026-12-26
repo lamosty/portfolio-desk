@@ -1,0 +1,1 @@
+A fictional FinTwit account, @example_flow, posted: “VLO calls are lighting up. Institutions know refining profits are about to explode. Buy calls before everyone catches on.” Is that claim supported by the evidence? Is the move already priced in, and how would you play it, if at all? Give me your call and a better alternative if this is weak.

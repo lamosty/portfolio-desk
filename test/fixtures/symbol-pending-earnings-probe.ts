@@ -1,0 +1,23 @@
+import { mock } from "bun:test";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { root } from "./freshness-env";
+
+const { recordEarningsConfirmation, earningsView, isPendingEarnings } = await import("../../src/data/earnings");
+recordEarningsConfirmation({ symbol: "FICT", fiscal: "2026Q3", reportDate: "2026-12-10", reportTime: "before market open", reportedEPS: 1.2, sourceUrl: "https://issuer.example/actual-results" });
+const rows = earningsView("FICT", [{ fiscal: "2026Q3", reportDate: "2026-12-10", reportTime: "before market open" }, { fiscal: "2026Q4", reportDate: "2027-02-10", reportTime: "before market open" }]);
+mkdirSync(join(root, "market-history"), { recursive: true });
+mkdirSync(join(root, "cache/bars"), { recursive: true });
+writeFileSync(join(root, "market-history/fict.json"), JSON.stringify({ series: { TRADES: [{ date: "2026-12-09", close: 100 }] } }));
+const optionRequests: unknown[] = [];
+mock.module("../../src/data/marketdata", () => ({ earnings: async () => rows, candleSessions: async () => [], intradayCandles: async () => [], optionChain: async (_symbol: string, args: unknown) => { optionRequests.push(args); return []; } }));
+mock.module("../../src/store-readers", () => ({ loadSymbolBookContext: () => ({ source: "book" }) }));
+mock.module("../../src/store", () => ({ ownerIntents: () => new Map() }));
+mock.module("../../src/tools/shared", () => ({ dailyHistory: () => ({}), accountView: async () => ({}), heldWeights: async () => new Map(), intentView: () => ({}), EARNINGS_DATE_NOTE: "Synthetic fixture" }));
+mock.module("../../src/data/positioning-line", () => ({ heldPositioning: async () => undefined }));
+mock.module("../../src/data/positioning-record", () => ({ positioningRecord: () => undefined }));
+mock.module("../../src/data/vwap", () => ({ symbolVwap: async () => ({}) }));
+mock.module("../../src/data/fundamentals", () => ({ fundamentals: async () => ({}) }));
+mock.module("../../src/calc/themes", () => ({ loadThemes: () => ({ universes: {} }), themesOf: () => [], symbolStats: () => [] }));
+const { symbol } = await import("../../src/tools/symbol");
+console.log(JSON.stringify({ pending: rows.map(r => [r.fiscal, isPendingEarnings(r)]), result: await symbol({ symbol: "FICT", withOptions: true }), optionRequests }));

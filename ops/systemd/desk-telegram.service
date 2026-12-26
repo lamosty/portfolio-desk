@@ -1,0 +1,20 @@
+# Optional user service. Copy to ~/.config/systemd/user and edit the checkout and Bun paths.
+# Settings come from the private desk env file (or the process environment), not this unit.
+[Unit]
+Description=Market desk Telegram replies
+# A user manager has no network-online.target, so this line cannot wait for the network after a boot, and
+# Wants= would not help either. Have your start command wait for the bot API's name to resolve before it starts.
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/checkout
+ExecStart=/path/to/bun /path/to/checkout/scripts/telegram-listen.ts
+UMask=0077
+# Configuration and poller conflicts require an operator decision; do not loop on them.
+Restart=no
+TimeoutStopSec=15
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

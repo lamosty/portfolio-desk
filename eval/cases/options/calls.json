@@ -1,0 +1,43 @@
+[
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "PEP"
+    }
+  },
+  {
+    "name": "quotes",
+    "arguments": {
+      "symbols": [
+        "PEP"
+      ]
+    }
+  },
+  {
+    "name": "options_calc",
+    "arguments": {
+      "symbol": "PEP",
+      "strategy": "covered_call",
+      "dte": 30,
+      "targetDelta": 0.25
+    }
+  },
+  {
+    "name": "options_calc",
+    "arguments": {
+      "symbol": "PEP",
+      "strategy": "short_put",
+      "dte": 30,
+      "targetDelta": 0.25
+    }
+  },
+  {
+    "name": "options_calc",
+    "arguments": {
+      "symbol": "PEP",
+      "strategy": "put_credit_spread",
+      "dte": 30,
+      "targetDelta": 0.25
+    }
+  }
+]

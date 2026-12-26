@@ -1,0 +1,18 @@
+[
+  {
+    "stockSplitFlag": null,
+    "previousShortPositionQuantity": 2400,
+    "averageDailyVolumeQuantity": 1600,
+    "issueName": "Fictional Lantern Optics, Inc.",
+    "currentShortPositionQuantity": 3200,
+    "changePreviousNumber": 800,
+    "accountingYearMonthNumber": 20261014,
+    "settlementDate": "2026-10-14",
+    "marketClassCode": "NNM",
+    "symbolCode": "ZZQX",
+    "daysToCoverQuantity": 2.0,
+    "issuerServicesGroupExchangeCode": "R",
+    "revisionFlag": null,
+    "changePercent": 33.33
+  }
+]

@@ -1,0 +1,10 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { mock } from "bun:test";
+process.env.DESK_DATA_DIR = process.argv[2]!;
+process.env.OML_DIR = join(process.argv[2]!, "source");
+const NativeDate = Date, now = () => NativeDate.parse(readFileSync(join(process.argv[2]!, "clock.txt"), "utf8"));
+globalThis.Date = new Proxy(NativeDate, { construct: (target, args) => Reflect.construct(target, args.length ? args : [now()]), get: (target, key) => key === "now" ? now : Reflect.get(target, key) });
+mock.module("../../src/data/ibkr", () => ({ liveSnapshot: async () => { throw new Error("Synthetic broker unavailable"); } }));
+globalThis.fetch = (async () => { throw new Error("Synthetic note fixture must not fetch"); }) as unknown as typeof fetch;
+await import("../../src/server");

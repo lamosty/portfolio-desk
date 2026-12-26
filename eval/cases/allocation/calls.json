@@ -1,0 +1,20 @@
+[
+  {
+    "name": "account",
+    "arguments": {}
+  },
+  {
+    "name": "macro",
+    "arguments": {}
+  },
+  {
+    "name": "market",
+    "arguments": {}
+  },
+  {
+    "name": "scoreboard",
+    "arguments": {
+      "limit": 8
+    }
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "symbol": "FICY",
+  "session": "2026-10-15",
+  "provider": "Synthetic candles in Market Data one-minute response shape",
+  "fetchedAt": "2026-10-15T14:05:00.000Z",
+  "provenance": "Authored fictional prices; not downloaded or representative of the named security.",
+  "clockMeaning": "Candle start; OHLC does not identify exact trade seconds. Simulated delayed provider: earliest usable after candle end + 15 minutes.",
+  "rows": [
+    {
+      "time": "2026-10-15T13:30:00.000Z",
+      "open": 23.7,
+      "high": 24.3,
+      "low": 23.5,
+      "close": 24.0,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:31:00.000Z",
+      "open": 24.0,
+      "high": 24.2,
+      "low": 23.8,
+      "close": 23.95,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:32:00.000Z",
+      "open": 23.95,
+      "high": 24.15,
+      "low": 23.75,
+      "close": 24.05,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:33:00.000Z",
+      "open": 24.05,
+      "high": 24.25,
+      "low": 23.9,
+      "close": 24.1,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:34:00.000Z",
+      "open": 24.1,
+      "high": 24.35,
+      "low": 24.0,
+      "close": 24.2,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:35:00.000Z",
+      "open": 24.2,
+      "high": 24.4,
+      "low": 24.1,
+      "close": 24.3,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:36:00.000Z",
+      "open": 24.3,
+      "high": 24.45,
+      "low": 24.15,
+      "close": 24.25,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:37:00.000Z",
+      "open": 24.25,
+      "high": 24.55,
+      "low": 24.2,
+      "close": 24.5,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:38:00.000Z",
+      "open": 24.5,
+      "high": 24.65,
+      "low": 24.4,
+      "close": 24.55,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:39:00.000Z",
+      "open": 24.55,
+      "high": 24.75,
+      "low": 24.45,
+      "close": 24.7,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:40:00.000Z",
+      "open": 24.7,
+      "high": 24.8,
+      "low": 24.5,
+      "close": 24.6,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:41:00.000Z",
+      "open": 24.6,
+      "high": 24.85,
+      "low": 24.55,
+      "close": 24.8,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:42:00.000Z",
+      "open": 24.8,
+      "high": 24.9,
+      "low": 24.6,
+      "close": 24.65,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:43:00.000Z",
+      "open": 24.65,
+      "high": 24.75,
+      "low": 24.45,
+      "close": 24.5,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:44:00.000Z",
+      "open": 24.5,
+      "high": 24.7,
+      "low": 24.4,
+      "close": 24.6,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    },
+    {
+      "time": "2026-10-15T13:45:00.000Z",
+      "open": 24.6,
+      "high": 24.8,
+      "low": 24.55,
+      "close": 24.75,
+      "source": "marketdata",
+      "fieldSources": {
+        "open": "marketdata",
+        "high": "marketdata",
+        "low": "marketdata",
+        "close": "marketdata"
+      }
+    }
+  ]
+}

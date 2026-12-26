@@ -1,0 +1,16 @@
+[Unit]
+Description=Agreed price-level alarms (Yahoo, information only)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/checkout
+# The lead's board link comes from `lead` in the private desk.config.json;
+# it also routes Telegram replies.
+EnvironmentFile=-/path/to/data/private/level-watch.env
+Environment="PATH=/path/to/bun-folder:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/usr/bin/flock -n -E 0 /path/to/data/level-watch.lock /usr/bin/nice -n 19 /path/to/bun /path/to/checkout/scripts/level-watch.ts --locked
+UMask=0077
+Nice=19
+TimeoutStartSec=290
+KillMode=control-group

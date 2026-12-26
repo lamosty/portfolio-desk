@@ -1,0 +1,20 @@
+# Market desk: pre-market note before the US open (jobs/premarket.md via scripts/run-job.sh).
+#
+# Install (user units, no sudo):
+#   cp ops/systemd/desk-premarket.{service,timer} "$HOME/.config/systemd/user/"
+#   edit the installed service paths for your checkout before enabling
+#   systemctl --user daemon-reload && systemctl --user enable --now desk-premarket.timer
+#   systemctl --user list-timers desk-premarket.timer
+# Run once by hand:  systemctl --user start desk-premarket.service
+# Logs: $HOME/.oml-desk/logs/job-premarket-*.log (and journalctl --user -u desk-premarket)
+
+[Unit]
+Description=Market desk pre-market note
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/checkout
+Environment=DESK_DATA_DIR=/path/to/private-desk-data
+Environment=DESK_JOB_ENGINE=codex
+ExecStart=/path/to/checkout/scripts/run-job.sh premarket
+TimeoutStartSec=60min

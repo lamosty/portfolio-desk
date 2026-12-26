@@ -1,0 +1,7 @@
+<rss version="2.0"><channel xmlns:dc="http://purl.org/dc/elements/1.1/">
+<item><title><![CDATA[Synthetic Alpha opens R&D centre]]></title><link>https://issuer.example/releases/centre?utm_source=wire</link><pubDate>Thu, 01 Oct 2026 14:06:00 GMT</pubDate><dc:contributor>Synthetic Alpha Corporation</dc:contributor><category domain="https://www.globenewswire.com/rss/stock">NASDAQ:SYNTHAA</category></item>
+<item><title>Synthetic Alpha opens R&amp;D centre</title><link>https://issuer.example/releases/centre?utm_source=keyword</link><pubDate>Thu, 01 Oct 2026 14:06:00 GMT</pubDate><dc:contributor>Synthetic Alpha Corporation</dc:contributor></item>
+<item><title>Law firm claims losses in Synthetic Alpha</title><link>https://law.example/claim</link><pubDate>Thu, 01 Oct 2026 14:07:00 GMT</pubDate><dc:contributor>Synthetic Counsel LLP</dc:contributor><category domain="https://www.globenewswire.com/rss/stock">NASDAQ:SYNTHAA</category></item>
+<item><title>Undated Alpha release</title><link>https://issuer.example/undated</link><dc:contributor>Synthetic Alpha Corporation</dc:contributor><pubDate>2026-10-01</pubDate></item>
+<item><title>Earlier Alpha release</title><link>https://issuer.example/earlier</link><dc:contributor>Synthetic Alpha Corporation</dc:contributor><pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate></item>
+</channel></rss>

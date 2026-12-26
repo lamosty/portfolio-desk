@@ -1,0 +1,6 @@
+<feed xmlns="http://www.w3.org/2005/Atom">
+<entry><category term="8-K" label="form type"/><content><filing-type>8-K</filing-type><accession-number>0900000001-26-000001</accession-number><filing-href>https://www.sec.gov/Archives/synthetic-8k.htm</filing-href><items-desc>items 2.02 and 9.01 and 2.02</items-desc></content><title>8-K - Current report</title><updated>2026-10-01T09:50:00-04:00</updated></entry>
+<entry><filing-type>4</filing-type><accession-number>0900000001-26-000002</accession-number><link rel="alternate" href="https://www.sec.gov/Archives/synthetic-purchase.htm"/><title>4 - Ownership statement</title><updated>2026-10-01T10:00:00-04:00</updated></entry>
+<entry><filing-type>4</filing-type><accession-number>0900000001-26-000003</accession-number><link rel="alternate" href="https://www.sec.gov/Archives/synthetic-sale.htm"/><title>4 - Ownership statement</title><updated>2026-10-01T10:01:00-04:00</updated></entry>
+<entry><filing-type>10-Q</filing-type><link href="https://www.sec.gov/Archives/synthetic-quarter.htm"/><title>10-Q - Quarterly report</title><updated>2026-10-01T11:00:00-04:00</updated></entry>
+</feed>

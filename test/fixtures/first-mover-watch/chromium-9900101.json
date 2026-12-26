@@ -1,0 +1,26 @@
+)]}'
+[
+ {
+  "_number": 9900101,
+  "project": "chromium/src",
+  "branch": "main",
+  "change_id": "Ia1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+  "subject": "[test panel] Label hybrid PQ samples during key rotation",
+  "status": "MERGED",
+  "owner": {
+   "_account_id": 90101,
+   "name": "Vela Minton",
+   "email": "vela@example.com"
+  },
+  "created": "2026-11-21 04:15:12.000000000",
+  "submitted": "2026-11-21 13:25:16.000000000",
+  "current_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "revisions": {
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+    "commit": {
+     "message": "[test panel] Label hybrid PQ samples during key rotation\n\nShow ML-DSA and ECDSA in separate columns of the sample report.\nKeep the panel heading visible when the list scrolls.\n\nBug: 900001111\nChange-Id: Ia1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\nReviewed-on: https://review.example.org/c/chromium/src/+/9900101\n"
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,69 @@
+<edgarSubmission xmlns:com="http://www.sec.gov/edgar/common">
+<headerData><submissionType>SCHEDULE 13D/A</submissionType><previousAccessionNumber>0009999201-26-000001</previousAccessionNumber><filerInfo><filer><filerCredentials><cik>0009999215</cik></filerCredentials></filer></filerInfo></headerData>
+<formData>
+<coverPageHeader><amendmentNo>1</amendmentNo><securitiesClassTitle>Common Stock, $0.10 par value per share</securitiesClassTitle><dateOfEvent>09/28/2026</dateOfEvent><issuerInfo>
+        <issuerCIK>0009999216</issuerCIK>
+        <issuerCusips>
+          <issuerCusipNumber>999FB1022</issuerCusipNumber>
+        </issuerCusips>
+        <issuerName>Rainshore Warehouses, Inc.</issuerName>
+      </issuerInfo></coverPageHeader>
+<reportingPersons>
+      <reportingPersonInfo>
+        <reportingPersonCIK>0009999215</reportingPersonCIK>
+        <reportingPersonNoCIK>N</reportingPersonNoCIK>
+        <reportingPersonName>Windpearl Property Fund LP</reportingPersonName>
+        <fundType>WC</fundType>
+        <legalProceedings>N</legalProceedings>
+        <citizenshipOrOrganization>DE</citizenshipOrOrganization>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>3200000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>3200000.00</sharedDispositivePower>
+        <aggregateAmountOwned>3200000.00</aggregateAmountOwned>
+        <isAggregateExcludeShares>N</isAggregateExcludeShares>
+        <percentOfClass>4.0</percentOfClass>
+        <typeOfReportingPerson>PN</typeOfReportingPerson>
+      </reportingPersonInfo>
+      <reportingPersonInfo>
+        <reportingPersonNoCIK>Y</reportingPersonNoCIK>
+        <reportingPersonName>Windpearl Advisers LLC</reportingPersonName>
+        <fundType>AF</fundType>
+        <legalProceedings>N</legalProceedings>
+        <citizenshipOrOrganization>DE</citizenshipOrOrganization>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>4000000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>4000000.00</sharedDispositivePower>
+        <aggregateAmountOwned>4000000.00</aggregateAmountOwned>
+        <isAggregateExcludeShares>N</isAggregateExcludeShares>
+        <percentOfClass>5.0</percentOfClass>
+        <typeOfReportingPerson>IA</typeOfReportingPerson>
+        <typeOfReportingPerson>OO</typeOfReportingPerson>
+      </reportingPersonInfo>
+      <reportingPersonInfo>
+        <reportingPersonCIK>0009999218</reportingPersonCIK>
+        <reportingPersonNoCIK>N</reportingPersonNoCIK>
+        <reportingPersonName>Orrin Thale</reportingPersonName>
+        <fundType>AF</fundType>
+        <legalProceedings>N</legalProceedings>
+        <citizenshipOrOrganization>X1</citizenshipOrOrganization>
+        <soleVotingPower>0.00</soleVotingPower>
+        <sharedVotingPower>4000000.00</sharedVotingPower>
+        <soleDispositivePower>0.00</soleDispositivePower>
+        <sharedDispositivePower>4000000.00</sharedDispositivePower>
+        <aggregateAmountOwned>4000000.00</aggregateAmountOwned>
+        <isAggregateExcludeShares>N</isAggregateExcludeShares>
+        <percentOfClass>5.0</percentOfClass>
+        <typeOfReportingPerson>IA</typeOfReportingPerson>
+        <typeOfReportingPerson>OO</typeOfReportingPerson>
+      </reportingPersonInfo>
+    </reportingPersons>
+<items>
+<item4>
+  <transactionPurpose>On September 28, Windpearl Advisers sent a letter to the owners of Rainshore Warehouses. Windpearl plans to nominate two new directors and ask shareholders to elect them at the next annual meeting.
+
+The nominees have experience managing freight terminals. Their first proposal would be to review the cost of the new loading bays before renewing the construction contract.</transactionPurpose>
+</item4>
+</items>
+</formData></edgarSubmission>

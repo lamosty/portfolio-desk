@@ -1,0 +1,1 @@
+For this fictional example, my COST shares are 5% of NAV, up 42%, and the oldest lot crosses the two-year holding line in 16 days. It is a long-term holding. Should I hold, trim now, sell and buy it back later, wait for the tax line, or price a hedge? Use the stipulated tax assumptions, compare the economic trade-offs, and explain what would prove the long-term thesis wrong.

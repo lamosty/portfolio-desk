@@ -1,0 +1,39 @@
+[
+  {
+    "name": "symbol",
+    "arguments": {
+      "symbol": "VLO"
+    }
+  },
+  {
+    "name": "quotes",
+    "arguments": {
+      "symbols": [
+        "VLO"
+      ]
+    }
+  },
+  {
+    "name": "option_chain",
+    "arguments": {
+      "symbol": "VLO",
+      "side": "call",
+      "dte": 30
+    }
+  },
+  {
+    "name": "earnings",
+    "arguments": {
+      "symbol": "VLO"
+    }
+  },
+  {
+    "name": "options_calc",
+    "arguments": {
+      "symbol": "VLO",
+      "strategy": "call_debit_spread",
+      "dte": 30,
+      "targetDelta": 0.5
+    }
+  }
+]

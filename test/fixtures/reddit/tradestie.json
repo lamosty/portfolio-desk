@@ -1,0 +1,302 @@
+[
+  {
+    "ticker": "FICT00",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 203
+  },
+  {
+    "ticker": "FICT01",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 199
+  },
+  {
+    "ticker": "FICT02",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 195
+  },
+  {
+    "ticker": "FICT03",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 191
+  },
+  {
+    "ticker": "FICT04",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 187
+  },
+  {
+    "ticker": "FICT05",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.1,
+    "no_of_comments": 183
+  },
+  {
+    "ticker": "FICT06",
+    "sentiment": "Bullish",
+    "sentiment_score": 0.2,
+    "no_of_comments": 179
+  },
+  {
+    "ticker": "FICT07",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.3,
+    "no_of_comments": 175
+  },
+  {
+    "ticker": "FICT08",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.4,
+    "no_of_comments": 171
+  },
+  {
+    "ticker": "FICT09",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 167
+  },
+  {
+    "ticker": "FICT10",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 163
+  },
+  {
+    "ticker": "FICT11",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 159
+  },
+  {
+    "ticker": "FICT12",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 155
+  },
+  {
+    "ticker": "FICT13",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 151
+  },
+  {
+    "ticker": "FICT14",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.1,
+    "no_of_comments": 147
+  },
+  {
+    "ticker": "FICT15",
+    "sentiment": "Bullish",
+    "sentiment_score": 0.2,
+    "no_of_comments": 143
+  },
+  {
+    "ticker": "FICT16",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.3,
+    "no_of_comments": 139
+  },
+  {
+    "ticker": "FICT17",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.4,
+    "no_of_comments": 135
+  },
+  {
+    "ticker": "FICT18",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 131
+  },
+  {
+    "ticker": "FICT19",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 127
+  },
+  {
+    "ticker": "FICT20",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 123
+  },
+  {
+    "ticker": "FICT21",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 119
+  },
+  {
+    "ticker": "FICT22",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 115
+  },
+  {
+    "ticker": "FICT23",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.1,
+    "no_of_comments": 111
+  },
+  {
+    "ticker": "FICT24",
+    "sentiment": "Bullish",
+    "sentiment_score": 0.2,
+    "no_of_comments": 107
+  },
+  {
+    "ticker": "FICT25",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.3,
+    "no_of_comments": 103
+  },
+  {
+    "ticker": "FICT26",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.4,
+    "no_of_comments": 99
+  },
+  {
+    "ticker": "FICT27",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 95
+  },
+  {
+    "ticker": "FICT28",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 91
+  },
+  {
+    "ticker": "FICT29",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 87
+  },
+  {
+    "ticker": "FICT30",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 83
+  },
+  {
+    "ticker": "FICT31",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 79
+  },
+  {
+    "ticker": "FICT32",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.1,
+    "no_of_comments": 75
+  },
+  {
+    "ticker": "FICT33",
+    "sentiment": "Bullish",
+    "sentiment_score": 0.2,
+    "no_of_comments": 71
+  },
+  {
+    "ticker": "FICT34",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.3,
+    "no_of_comments": 67
+  },
+  {
+    "ticker": "FICT35",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.4,
+    "no_of_comments": 63
+  },
+  {
+    "ticker": "FICT36",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 59
+  },
+  {
+    "ticker": "FICT37",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 55
+  },
+  {
+    "ticker": "FICT38",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 51
+  },
+  {
+    "ticker": "FICT39",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 47
+  },
+  {
+    "ticker": "FICT40",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 43
+  },
+  {
+    "ticker": "FICT41",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.1,
+    "no_of_comments": 39
+  },
+  {
+    "ticker": "FICT42",
+    "sentiment": "Bullish",
+    "sentiment_score": 0.2,
+    "no_of_comments": 35
+  },
+  {
+    "ticker": "FICT43",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.3,
+    "no_of_comments": 31
+  },
+  {
+    "ticker": "FICT44",
+    "sentiment": "Neutral",
+    "sentiment_score": 0.4,
+    "no_of_comments": 27
+  },
+  {
+    "ticker": "FICT45",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.4,
+    "no_of_comments": 23
+  },
+  {
+    "ticker": "FICT46",
+    "sentiment": "Bearish",
+    "sentiment_score": -0.3,
+    "no_of_comments": 19
+  },
+  {
+    "ticker": "FICT47",
+    "sentiment": "Neutral",
+    "sentiment_score": -0.2,
+    "no_of_comments": 15
+  },
+  {
+    "ticker": "FICT48",
+    "sentiment": "Bullish",
+    "sentiment_score": -0.1,
+    "no_of_comments": 11
+  },
+  {
+    "ticker": "FICT49",
+    "sentiment": "Bearish",
+    "sentiment_score": 0.0,
+    "no_of_comments": 7
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "symbol": "FICA",
+    "company": "Frostcoil Aeroworks Ltd",
+    "cik": "0009999101",
+    "form": "6-K",
+    "filed": "2026-09-14",
+    "accession": "0009999101-26-000001",
+    "primaryDocument": "fica-6-k.htm",
+    "documents": [
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999101/000999910126000001/0009999101-26-000001-index.html",
+        "file": "fica-index.html",
+        "fetchedAt": 1789419600000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999101/000999910126000001/fica-6-k.htm",
+        "file": "fica-document-1.htm",
+        "fetchedAt": 1789419601000
+      }
+    ]
+  },
+  {
+    "symbol": "FICB",
+    "company": "Flintcap Beacon Systems",
+    "cik": "0009999102",
+    "form": "8-K",
+    "filed": "2026-09-15",
+    "accession": "0009999102-26-000001",
+    "primaryDocument": "ficb-8-k.htm",
+    "documents": [
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999102/000999910226000001/0009999102-26-000001-index.html",
+        "file": "ficb-index.html",
+        "fetchedAt": 1789506000000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999102/000999910226000001/ficb-8-k.htm",
+        "file": "ficb-document-1.htm",
+        "fetchedAt": 1789506001000
+      }
+    ]
+  },
+  {
+    "symbol": "FICC",
+    "company": "Ferncliff Ceramics plc",
+    "cik": "0009999103",
+    "form": "8-K",
+    "filed": "2026-09-16",
+    "accession": "0009999103-26-000001",
+    "primaryDocument": "ficc-8-k.htm",
+    "documents": [
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999103/000999910326000001/0009999103-26-000001-index.html",
+        "file": "ficc-index.html",
+        "fetchedAt": 1789592400000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999103/000999910326000001/ficc-8-k.htm",
+        "file": "ficc-document-1.htm",
+        "fetchedAt": 1789592401000
+      }
+    ]
+  },
+  {
+    "symbol": "FICD",
+    "company": "Fjordlight Drydocks Inc.",
+    "cik": "0009999104",
+    "form": "8-K",
+    "filed": "2026-09-17",
+    "accession": "0009999104-26-000001",
+    "primaryDocument": "ficd-8-k.htm",
+    "documents": [
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999104/000999910426000001/0009999104-26-000001-index.html",
+        "file": "ficd-index.html",
+        "fetchedAt": 1789678800000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999104/000999910426000001/ficd-8-k.htm",
+        "file": "ficd-document-1.htm",
+        "fetchedAt": 1789678801000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999104/000999910426000001/ficd-news.htm",
+        "file": "ficd-document-2.htm",
+        "fetchedAt": 1789678802000
+      }
+    ]
+  },
+  {
+    "symbol": "FICE",
+    "company": "Foxtail Ember Works",
+    "cik": "0009999105",
+    "form": "8-K",
+    "filed": "2026-09-18",
+    "accession": "0009999105-26-000001",
+    "primaryDocument": "fice-8-k.htm",
+    "documents": [
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999105/000999910526000001/0009999105-26-000001-index.html",
+        "file": "fice-index.html",
+        "fetchedAt": 1789765200000
+      },
+      {
+        "source": "https://www.sec.gov/Archives/edgar/data/9999105/000999910526000001/fice-8-k.htm",
+        "file": "fice-document-1.htm",
+        "fetchedAt": 1789765201000
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+Global X Synthetic Theme ETF
+Fund Holdings Data as of 09/30/2026
+% of Net Assets,Ticker,Name,SEDOL,Market Price ($),Shares Held,Market Value ($)
+40,TSTA,"Synthetic, Incorporated",TEST001,10,4,40
+30,TSTB,"Synthetic ""B"" Company",TEST002,15,2,30
+0,TSTA,Synthetic Duplicate,TEST001,10,0,0
+0,TEST/C,Synthetic Class C,TEST003,5,0,0
+10,1234 HK,Synthetic Overseas,TEST004,10,1,10
+5,,CASH,,5,1,5
+5,USD,US DOLLAR,,1,5,5
+5,TSTO,Synthetic CALL 202610,,1,5,5
+5,,OTHER PAYABLE & RECEIVABLES,,1,5,5
+0,TSTD,Synthetic Dollar Company,TEST005,1,0,0
+0,TSTE,Synthetic Option Care Company,TEST006,1,0,0
+0,CASH,Synthetic Financial Company,TEST007,1,0,0

@@ -1,0 +1,1 @@
+Synthetic scenario: the captured broker book represents 85% of total market wealth; a separate direct-bitcoin wallet represents 15%. No debt or other market accounts. Owner intent: a fifteen-year broad-equity core and a five-year bitcoin thesis. Cash has no imminent spending commitment.

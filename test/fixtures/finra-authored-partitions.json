@@ -1,0 +1,22 @@
+{
+  "partitionFields": [
+    "settlementDate"
+  ],
+  "availablePartitions": [
+    {
+      "partitions": [
+        "2026-09-29"
+      ]
+    },
+    {
+      "partitions": [
+        "2026-10-14"
+      ]
+    },
+    {
+      "partitions": [
+        "2026-08-13"
+      ]
+    }
+  ]
+}

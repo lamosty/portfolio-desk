@@ -1,0 +1,338 @@
+/* First page: Today (what to do) above Glance (account and market). On desktop it is one
+   fixed-height screen; lists never scroll, they fold to a final "N more →" row that first.js
+   measures. Below 1280 px (or under 760 px tall) the same blocks flow and the page scrolls. */
+/* Text floor: content (order terms, odds, numbers, row names, status words, notes) is at least 12 px;
+   secondary labels (column heads, ages, chip text, section-line dates) are at least 11 px. */
+
+.first-page {
+  --first-row: 24px;
+  --first-head: 22px;
+  --first-band-head: 28px;
+  --first-num: 13px;
+  --first-col-gap: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 6px 0 12px;
+  font-size: 13px; line-height: 18px;
+}
+.first-page a { color: inherit; }
+.first-page .num { font-family: var(--font-mono); font-size: var(--first-num); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+/* Inside sentences numbers keep the text face with even digits; mono is for aligned columns. */
+.first-plan-row .num, .first-cash-key .num, .first-odds .num, .first-order-terms .num, .first-note .num, .first-holding .first-nearest { font-family: inherit; font-size: inherit; letter-spacing: 0; }
+.first-page .up { color: var(--up); } .first-page .down { color: var(--down); }
+.first-dim, .first-page .first-dim { color: var(--ink-dim); }
+.first-warn, .first-page .first-warn { color: var(--warn); }
+.first-muted { opacity: .55; }
+
+/* Sidebar compacts to 160 px only while the first page is the active screen. */
+@media (min-width: 1024px) {
+  body.site:has(.screen.on [data-first-page]) { padding-left: 160px; }
+  body.site:has(.screen.on [data-first-page]) .side { width: 160px; padding: 14px 8px; }
+  body.site:has(.screen.on [data-first-page]) .side .brand { padding: 0 8px 14px; }
+  body.site:has(.screen.on [data-first-page]) .side .tab,
+  body.site:has(.screen.on [data-first-page]) .side button { min-height: 34px; padding: 6px 8px; }
+  body.site:has(.screen.on [data-first-page]) .side .s { display: none; }
+  body.site:has(.screen.on [data-first-page]) .side .t { font-size: 13px; }
+  body.site:has(.screen.on [data-first-page]) main { max-width: 1760px; padding: 0 20px; }
+}
+
+/* ── band and block heads ── */
+.first-band { display: flex; flex-direction: column; min-width: 0; }
+.first-band-head { display: flex; align-items: center; gap: 12px; height: var(--first-band-head); flex: none; border-bottom: 1px solid var(--line-strong); }
+.first-band-head h2 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 650; letter-spacing: -.005em; white-space: nowrap; }
+.first-band-head > :last-child:not(h2) { margin-left: auto; font-size: 11.5px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.first-band-head > .first-warn { color: var(--warn); }
+.first-band-grid { display: grid; gap: 12px var(--first-col-gap); padding-top: 8px; min-height: 0; }
+.first-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+
+.first-block { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: none; }
+.first-head { display: flex; align-items: baseline; gap: 8px; height: var(--first-head); flex: none; border-bottom: 1px solid var(--line); }
+.first-head h3 { margin: 0; font-size: 12px; line-height: 18px; font-weight: 620; color: var(--ink-mid); white-space: nowrap; }
+.first-age { margin-left: auto; min-width: 0; font-size: 11px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-age.first-warn { color: var(--warn); }
+.first-note { margin: 0; font-size: 12px; line-height: 17px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-empty { margin: 0; padding: 3px 0; font-size: 12px; line-height: 18px; color: var(--ink-dim); }
+
+/* ── rows and folding ── */
+.first-fit { display: flex; flex-direction: column; min-height: 0; }
+/* Rows never shrink: fitting measures their real height while every candidate is shown. */
+.first-fit > * { flex: none; }
+.first-row { display: grid; align-items: center; gap: 8px; height: var(--first-row); border-bottom: 1px solid var(--line); min-width: 0; color: var(--ink); }
+.first-row > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.first-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.first-fold { display: flex; align-items: center; height: var(--first-row); flex: none; font-size: 12px; color: var(--accent) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-fold[hidden], [data-fit-row][hidden] { display: none !important; }
+.first-name { font-weight: 540; }
+.first-name .first-ext { color: var(--ink-dim); }
+.first-name .first-ticker { margin-left: 5px; font-size: 12px; font-weight: 400; color: var(--ink-dim); }
+.first-date { font-size: 12px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.first-issue { display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--warn); vertical-align: middle; font-size: 0; overflow: hidden; }
+.first-r { text-align: right; }
+
+/* Status chips are outlined text; only To do (accent) and Bought or Sold (ok) carry colour. */
+.first-status { display: inline-block; flex: none; font-size: 11px; line-height: 16px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink-mid); white-space: nowrap; }
+.first-status.to-do { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.first-status.bought, .first-status.sold { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.first-status.expired, .first-status.skipped, .first-status.withdrawn { color: var(--ink-dim); }
+.first-state { font-size: 12px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-state.first-warn { color: var(--warn); }
+
+/* ── Waiting on you ── */
+.first-question { grid-template-columns: minmax(0, 1fr) auto auto; }
+.first-question-text { font-weight: 520; }
+.first-answers { display: flex; gap: 4px; }
+.first-answers button { font-size: 12px; line-height: 16px; padding: 1px 7px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.first-answers button:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ── Orders to click: the terms wrap to two lines before anything truncates; chips; odds below ── */
+.first-order { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "terms status lean" "odds odds odds"; align-items: start; gap: 3px 8px; padding: 5px 0 6px; min-height: 44px; border-bottom: 1px solid var(--line); min-width: 0; }
+.first-order-terms { grid-area: terms; min-width: 0; color: var(--ink) !important; font-weight: 520; line-height: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.first-order > .first-status { grid-area: status; margin-top: 1px; }
+.first-order > .first-lean { grid-area: lean; margin-top: 1px; }
+.first-lean { flex: none; font-size: 11px; line-height: 15px; padding: 0 6px; border: 1px dashed var(--line-strong); border-radius: 4px; color: var(--ink-mid); white-space: nowrap; }
+.first-odds { grid-area: odds; display: flex; align-items: flex-start; gap: 8px; min-width: 0; font-size: 12px; line-height: 16px; color: var(--ink-mid); }
+.first-odds > span:last-child { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.first-waits { color: var(--ink-mid); }
+.first-odds-bar { flex: none; display: flex; width: 120px; height: 6px; margin-top: 5px; border-radius: 3px; overflow: hidden; background: var(--surface); }
+.first-odds-bar i:nth-child(1) { background: color-mix(in srgb, var(--down) 70%, transparent); }
+.first-odds-bar i:nth-child(2) { background: color-mix(in srgb, var(--ink-dim) 35%, transparent); }
+.first-odds-bar i:nth-child(3) { background: color-mix(in srgb, var(--up) 70%, transparent); }
+.first-order.first-dim .first-order-terms { color: var(--ink-dim) !important; }
+
+/* An open page that has not read the desk for 30 minutes, or since the day changed, withdraws Today. */
+.first-unread-body { padding: 10px 0 4px; border-top: 1px solid var(--line); }
+.first-unread-title { margin: 0 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.first-unread-body .first-note { white-space: normal; }
+
+/* A composer error, quietly inside the block it affects. */
+.first-problem { margin: 0; padding: 3px 0; font-size: 12px; line-height: 16px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-problem.first-warn { color: var(--warn); }
+
+/* ── What changed (the Book's view sits on the heading line) ── */
+.first-change { grid-template-columns: 44px minmax(0, 1fr) auto 12px; }
+.first-verdict { font-size: 11px; line-height: 16px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink-mid); }
+.first-verdict.needs-you, .first-verdict.plan-changed { color: var(--ink); }
+.first-verdict.kind { border-color: transparent; color: var(--ink-dim); }
+.first-arrow { color: var(--ink-dim); }
+
+/* ── Bitcoin plan and cash ── */
+.first-plan-row { display: flex; align-items: center; gap: 8px; min-height: 24px; min-width: 0; }
+.first-plan-row > span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-plan-row .first-status, .first-plan-row .first-state { margin-left: auto; }
+.first-plan-row > .first-state:only-child { margin-left: 0; }
+.first-score-chart { flex: none; margin-left: auto; display: block; width: 90px; height: 24px; }
+.first-goal-track, .first-cash-bar { position: relative; display: flex; border-radius: 3px; overflow: visible; background: var(--surface); }
+.first-goal-track { flex: 1 1 auto; max-width: 140px; height: 6px; margin-left: auto; }
+.first-goal-track i { display: block; height: 100%; border-radius: 3px; background: var(--ink-mid); }
+.first-cash-bar { height: 10px; margin: 6px 0 4px; }
+.first-cash-bar i { display: block; height: 100%; }
+.first-cash-bar i:first-child { border-radius: 3px 0 0 3px; }
+.first-cash-bar .invested { background: color-mix(in srgb, var(--s1) 70%, transparent); }
+.first-cash-bar .committed { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--s1) 45%, transparent) 0 3px, transparent 3px 5px); }
+.first-cash-bar .free { background: color-mix(in srgb, var(--ink-dim) 35%, transparent); }
+.first-target { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-right: -1px; background: var(--ink); border-radius: 1px; }
+/* The phone folds secondary lines behind More; wider screens show them and never the toggle. */
+.first-more-check, .first-more { display: none; }
+.first-more { align-items: center; min-height: 32px; font-size: 12px; color: var(--accent); cursor: pointer; }
+.first-more-check:checked ~ .first-more .first-more-closed, .first-more-check:not(:checked) ~ .first-more .first-more-open { display: none; }
+.first-cash-key { margin: 0; font-size: 12px; line-height: 17px; color: var(--ink-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-cash-key i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+.first-cash-call { margin: 2px 0 0; font-size: 12px; line-height: 17px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── Sell lines and alarms ── */
+.first-line { grid-template-columns: minmax(0, .45fr) minmax(0, .55fr) 82px 74px; }
+.first-line-note { display: none; color: var(--ink-dim); font-size: 12px; }
+.first-line-terms { font-size: 12px; color: var(--ink-mid); }
+.first-distance { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.first-distance .num { font-size: 12px; width: 38px; text-align: right; }
+.first-distance-bar { flex: none; width: 40px; height: 4px; border-radius: 2px; background: var(--surface); overflow: hidden; }
+.first-distance-bar i { display: block; height: 100%; background: var(--ink-mid); border-radius: 2px; }
+.first-distance.near .first-distance-bar i { background: var(--warn); }
+.first-line-state { font-size: 12px; color: var(--ink-mid); text-align: right; }
+.first-line-state.first-dim { color: var(--ink-dim); }
+.first-line-state.hit { grid-column: span 2; color: var(--warn); font-weight: 600; }
+.first-lines { container-type: inline-size; }
+/* In a narrow column the distance keeps its number and gives the bar's width to the line's level. */
+@container (max-width: 399px) {
+  .first-line { grid-template-columns: minmax(0, .4fr) minmax(0, .6fr) 40px 74px; }
+  .first-distance-bar { display: none; }
+}
+@container (min-width: 460px) {
+  .first-line { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) 82px minmax(0, 1fr) 72px; }
+  .first-line-note { display: block; }
+}
+
+/* ── This week ── */
+.first-event { grid-template-columns: 104px minmax(0, 1fr) auto; }
+.first-timing { color: var(--ink-dim); }
+.first-event-title { display: flex; align-items: center; gap: 6px; }
+.first-event-title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.first-kind { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-dim); }
+.first-kind.company { background: var(--s1); } .first-kind.economy { background: var(--s4); }
+.first-kind.plan { background: var(--accent); } .first-kind.option { background: var(--s3); }
+.first-estimated { font-size: 12px; color: var(--ink-dim); }
+
+/* ── You against the Nasdaq 100 ── */
+.first-return-grid { display: grid; grid-template-columns: minmax(80px, .9fr) repeat(4, minmax(0, 1fr)); align-items: baseline; column-gap: 8px; padding: 3px 0 2px; }
+.first-return-grid > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.first-return-grid > :nth-child(5n + 1) { text-align: left; font-size: 12px; color: var(--ink-dim); }
+.first-return-grid .first-return-label { align-self: end; font-size: 11px; line-height: 12px; color: var(--ink-dim); white-space: normal; overflow-wrap: anywhere; }
+.first-return-grid .first-return-you { font-size: 14.5px; line-height: 21px; font-weight: 560; }
+.first-return-grid .num:not(.first-return-you) { font-size: 12px; line-height: 18px; color: var(--ink-mid); }
+.first-return-grid .num.up:not(.first-return-you), .first-return-grid .num.down:not(.first-return-you) { color: var(--ink-mid); }
+.first-return-chart { display: block; height: 56px; margin-top: 4px; }
+.first-chart-key { display: flex; gap: 12px; margin: 2px 0 0; font-size: 11px; line-height: 15px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; }
+.first-chart-key > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.first-chart-key i { display: inline-block; width: 10px; height: 2px; margin-right: 5px; border-radius: 1px; vertical-align: 3px; }
+
+/* ── Breadth ── */
+.first-breadth-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.first-breadth-top .first-note { flex: 1 1 auto; }
+.first-switch:empty { display: none; }
+.first-breadth .first-note { color: var(--ink-mid); line-height: 20px; }
+.first-breadth .first-note strong { color: var(--ink); font-weight: 560; }
+.first-breadth-chart { display: block; height: 44px; margin-top: 2px; }
+
+/* ── Watching for you: dot, watcher, what it last said, last check → next check ── */
+.first-watching .first-head a { color: inherit; text-decoration: none; }
+.first-watching .first-head a.first-age.first-warn { color: var(--warn); }
+.first-watch { grid-template-columns: 7px minmax(0, max-content) minmax(40px, 1fr) auto; gap: 7px; font-size: 12px; }
+.first-watch .first-name { font-weight: 500; }
+.first-watch .num { font-size: 11px; }
+.first-watch-wide { grid-column: span 2; }
+.first-watch-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.first-watch-late, .first-watch-failed { background: var(--warn); }
+.first-watch-unknown { background: var(--ink-dim); }
+.first-watch-testing { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-dim); }
+
+/* ── Holdings: proportional columns, name keeps the most room, numbers right-aligned mono ── */
+/* Weight, Today and the one-year date keep their full width; the name and the chart give way first. */
+.first-holding-head, .first-holding { display: grid; grid-template-columns: minmax(0, 2.3fr) 10px minmax(42px, .9fr) minmax(46px, 1fr) minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(0, 1.65fr) minmax(88px, 1.05fr); column-gap: 8px; align-items: center; }
+.first-holding-head, .first-tape-head { height: 20px; flex: none; font-size: 11px; font-weight: 560; color: var(--ink-dim); border-bottom: 1px solid var(--line); }
+.first-holding-head > *, .first-tape-head > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.first-holding-head > :first-child, .first-tape-head > :first-child { text-align: left; }
+.first-holding > .num, .first-holding > .first-r { text-align: right; }
+.first-holding .first-nearest { font-size: 12px; color: var(--ink-mid); }
+.first-label { text-align: center; font-size: 13px; line-height: 13px; color: var(--ink-dim); }
+.first-label.core { color: var(--s1); } .first-label.conviction { color: var(--s4); }
+.first-label.trade { color: var(--s2); } .first-label.new-money { color: var(--s3); }
+.first-holding-chart { display: block; height: 16px; max-width: 64px; margin-left: auto; width: 100%; }
+.first-holding-detail { display: none; }
+.first-holding-wrap { display: block; }
+/* Numbers past their age: a live price's (first-price-old, lifted by a current quote) or saved ones. */
+.first-price-old, .first-old { opacity: .6; }
+
+/* ── Market tape and the giants ── */
+.first-tape-head, .first-tape-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(52px, .62fr) minmax(52px, .55fr) 48px; column-gap: 8px; align-items: center; }
+.first-tape-row .num { text-align: right; }
+/* A fund-proxied row has no market level; the cell names the fund its change comes from. */
+.first-fund { font-family: var(--font-sans) !important; font-size: 12px !important; color: var(--ink-dim); }
+.first-tape-chart { display: block; width: 48px; height: 14px; }
+.first-tape-close { display: none; }
+.first-big { display: inline-block; width: 5px; height: 5px; margin-right: 4px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
+.first-giant { grid-template-columns: minmax(0, 1fr) minmax(56px, .7fr) minmax(52px, .55fr) minmax(44px, .5fr); }
+.first-giant > .num { text-align: right; }
+.first-g-far { display: none; }
+
+/* Inline charts share the desk hover; the tooltip opens above the line. */
+.first-inline { position: relative; min-width: 0; }
+.first-inline svg { display: block; overflow: visible; }
+
+/* ── Agreement stamp ── */
+.first-agreement { font-size: 12px; color: var(--ink-dim); position: relative; }
+details.first-agreement summary { cursor: pointer; list-style: none; }
+details.first-agreement summary::-webkit-details-marker { display: none; }
+.first-disagreements { position: absolute; right: 0; top: 22px; z-index: 40; width: min(440px, 80vw); padding: 8px 10px; border-radius: 6px; background: var(--overlay); box-shadow: var(--shadow); color: var(--ink); white-space: normal; }
+.first-disagreements p { margin: 0 0 4px; font-size: 12px; line-height: 17px; }
+
+/* ── Desktop: one fixed-height screen ── */
+@media (min-width: 1280px) and (min-height: 760px) {
+  /* Today keeps room for four orders and a few changes even on a 760 px window. */
+  .first-page { --first-head: 20px; display: grid; grid-template-rows: min(max(clamp(344px, 45%, 424px), var(--first-today-need, 0px)), var(--first-today-room, 100%)) minmax(0, 1fr); gap: 8px; height: calc(100dvh - var(--first-top, 51px)); overflow: hidden; }
+  .first-band { min-height: 0; }
+  .first-page:has(.first-unread) { grid-template-rows: auto minmax(0, 1fr); }
+  .first-column { gap: 10px; }
+  /* Today's blocks hold no charts, so clipping a measured overflow there never cuts a tooltip. */
+  .first-waiting, .first-orders, .first-changes, .first-lines, .first-calendar { overflow: hidden; }
+  .first-band-grid { flex: 1 1 0; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  /* Lists that fold get the column's leftover height; fixed blocks keep their natural height. */
+  .first-changes, .first-holdings, .first-tape { flex: 1 1 0; }
+  .first-lines, .first-calendar { flex: 0 1 auto; }
+  /* Watching for you takes what Returns and Breadth leave; its heading and summary always show. */
+  .first-watching { flex: 1 1 0; min-height: var(--first-head); overflow: hidden; }
+  .first-watching > .first-fit { flex: 1 1 0; }
+  .first-changes > .first-fit, .first-holdings > .first-fit, .first-tape > .first-fit, .first-giants > .first-fit { flex: 1 1 0; }
+  /* A zero basis would give these natural-height blocks no rows at all; they shrink only when the column is short. */
+  .first-lines > .first-fit, .first-calendar > .first-fit, .first-tape-far > .first-fit { flex: 1 1 auto; }
+}
+@media (min-width: 1280px) and (min-height: 760px) {
+  .first-g-mid.first-tight .first-breadth-chart, .first-g-mid.first-tighter .first-return-chart, .first-g-mid.first-tighter .first-chart-key, .first-g-mid.first-tightest .first-breadth-highs, .first-g-mid.first-tightest .first-return-gap { display: none; }
+}
+@media (min-width: 1680px) and (min-height: 760px) {
+  .first-band-grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+  .first-t-right, .first-g-right { display: contents; }
+  .first-g-far { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+  .first-tape-far { flex: 0 1 auto; }
+  .first-giants { flex: 1 1 0; }
+}
+
+/* ── Between phone and desktop: two columns per band, the page scrolls ── */
+@media (min-width: 600px) and (not ((min-width: 1280px) and (min-height: 760px))) {
+  .first-band-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .first-t-left, .first-g-left { grid-row: span 2; }
+}
+
+/* ── Phone: blocks stacked in reading order, 44 px tap rows, no cards ── */
+@media (max-width: 599px) {
+  .first-page { --first-row: 44px; gap: 20px; padding-top: 2px; }
+  /* Nothing is cut short on the phone: text wraps at spaces and rows grow to fit it. Chips and
+     numbers stay on one line; a single word wider than its cell still ends in an ellipsis. */
+  .first-row { height: auto; min-height: var(--first-row); padding: 5px 0; }
+  .first-row > *, .first-note, .first-problem, .first-cash-key, .first-plan-row > span:first-child, .first-band-text, .first-state,
+  .first-return-grid > *, .first-holding-head > *, .first-event-title > span, .first-chart-key > span:last-child { white-space: normal; }
+  .first-status, .first-verdict, .first-lean, .first-row .num { white-space: nowrap; }
+  .first-holding-head { height: auto; min-height: 20px; padding-bottom: 2px; align-items: end; }
+  .first-cash-call { -webkit-line-clamp: unset; display: block; }
+  .first-more { display: flex; }
+  .first-more-check:not(:checked) ~ .first-more-body { display: none; }
+  .first-band-grid, .first-column { display: contents; }
+  .first-band-head { flex-wrap: wrap; height: auto; min-height: var(--first-band-head); padding: 4px 0; row-gap: 0; }
+  .first-band-head > :last-child:not(h2) { margin-left: 0; width: 100%; font-size: 11px; white-space: normal; }
+  .first-block { margin-top: 14px; }
+  .first-waiting { order: 1; } .first-orders { order: 2; } .first-cash { order: 3; } .first-bitcoin { order: 4; }
+  .first-lines { order: 5; } .first-changes { order: 6; } .first-calendar { order: 7; }
+  .first-returns { order: 8; } .first-holdings { order: 9; } .first-tape { order: 10; } .first-breadth { order: 11; } .first-watching { order: 12; }
+  .first-watch { grid-template-columns: 7px minmax(0, 1fr) auto; grid-template-rows: minmax(22px, auto) minmax(16px, auto); row-gap: 0; align-content: center; }
+  .first-watch > .first-name { grid-column: 2; grid-row: 1; }
+  .first-watch > .num { grid-column: 3; grid-row: 1; }
+  .first-watch > :nth-child(3) { grid-column: 2 / -1; grid-row: 2; }
+  .first-head { flex-wrap: wrap; height: auto; min-height: var(--first-head); padding-bottom: 2px; }
+  .first-age { width: 100%; margin-left: 0; font-size: 11px; white-space: normal; }
+  .first-question { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; height: auto; min-height: 44px; padding: 5px 0; row-gap: 3px; }
+  .first-question-text { grid-column: 1 / -1; white-space: normal; }
+  .first-answers button { min-height: 32px; padding: 4px 10px; }
+  .first-order { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "terms terms terms" "status lean ." "odds odds odds"; justify-items: start; padding: 7px 0 8px; }
+  .first-order-terms { -webkit-line-clamp: unset; display: block; }
+  .first-odds > span:last-child { -webkit-line-clamp: unset; display: block; }
+  .first-odds-bar { width: 72px; }
+  .first-line { grid-template-columns: minmax(0, 1fr) 82px minmax(0, .8fr); }
+  .first-line-terms { display: none; }
+  .first-change { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .first-change .first-arrow { display: none; }
+  .first-event { grid-template-columns: 110px minmax(0, 1fr) auto; }
+  .first-holding-head, .first-holding { grid-template-columns: minmax(0, 1fr) 10px 40px 45px 50px 88px; column-gap: 5px; }
+  .first-holding-head > :nth-child(6), .first-holding > :nth-child(6),
+  .first-holding-head > :nth-child(7), .first-holding > :nth-child(7) { display: none; }
+  .first-holding-wrap { display: block; }
+  .first-holding-detail:not([hidden]) { display: block; padding: 4px 0 8px; font-size: 12px; line-height: 17px; color: var(--ink-mid); border-bottom: 1px solid var(--line); }
+  .first-holding-detail a { color: var(--accent); }
+  .first-tape-head { display: none; }
+  .first-tape > .first-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .first-tape-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(22px, auto) minmax(16px, auto); row-gap: 0; align-content: center; }
+  .first-tape-row .first-name { grid-column: 1; grid-row: 1; }
+  .first-tape-row .first-tape-change { grid-column: 2; grid-row: 1; }
+  .first-tape-row .first-tape-level { grid-column: 1; grid-row: 2; text-align: left; font-size: 12px !important; color: var(--ink-dim); }
+  .first-tape-row .first-tape-close { display: block; grid-column: 2; grid-row: 2; font-size: 12px; color: var(--ink-dim); text-align: right; }
+  .first-tape-row .first-tape-chart { display: none; }
+  .first-tape > .first-fit > .first-fold { grid-column: 1 / -1; }
+  .first-return-grid { grid-template-columns: minmax(80px, .8fr) repeat(4, minmax(0, 1fr)); }
+}

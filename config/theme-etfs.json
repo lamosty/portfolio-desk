@@ -1,0 +1,209 @@
+{
+  "funds": {
+    "AIQ": {"issuer": "globalx", "name": "Global X Artificial Intelligence & Technology ETF", "url": "https://www.globalxetfs.com/funds/aiq/"},
+    "BUG": {"issuer": "globalx", "name": "Global X Cybersecurity ETF", "url": "https://www.globalxetfs.com/funds/bug/"},
+    "DTCR": {"issuer": "globalx", "name": "Global X Data Center & Digital Infrastructure ETF", "url": "https://www.globalxetfs.com/funds/dtcr/"},
+    "SHLD": {"issuer": "globalx", "name": "Global X Defense Tech ETF", "url": "https://www.globalxetfs.com/funds/shld/"},
+    "DRIV": {"issuer": "globalx", "name": "Global X Autonomous & Electric Vehicles ETF", "url": "https://www.globalxetfs.com/funds/driv/"},
+    "FINX": {"issuer": "globalx", "name": "Global X FinTech ETF", "url": "https://www.globalxetfs.com/funds/finx/"},
+    "HERO": {"issuer": "globalx", "name": "Global X Video Games & Esports ETF", "url": "https://www.globalxetfs.com/funds/hero/"},
+    "CHIQ": {"issuer": "globalx", "name": "Global X China Consumer ETF", "url": "https://www.globalxetfs.com/funds/chiq/"},
+    "BKCH": {"issuer": "globalx", "name": "Global X Blockchain ETF", "url": "https://www.globalxetfs.com/funds/bkch/"},
+    "BOTZ": {"issuer": "globalx", "name": "Global X Robotics & Artificial Intelligence ETF", "url": "https://www.globalxetfs.com/funds/botz/"},
+    "CLOU": {"issuer": "globalx", "name": "Global X Cloud Computing ETF", "url": "https://www.globalxetfs.com/funds/clou/"},
+    "CHPX": {"issuer": "globalx", "name": "Global X AI Semiconductor & Quantum ETF", "url": "https://www.globalxetfs.com/funds/chpx/"},
+    "URA": {"issuer": "globalx", "name": "Global X Uranium ETF", "url": "https://www.globalxetfs.com/funds/ura/"},
+    "LIT": {"issuer": "globalx", "name": "Global X Lithium & Battery Tech ETF", "url": "https://www.globalxetfs.com/funds/lit/"},
+    "SOCL": {"issuer": "globalx", "name": "Global X Social Media ETF", "url": "https://www.globalxetfs.com/funds/socl/"},
+    "COPX": {"issuer": "globalx", "name": "Global X Copper Miners ETF", "url": "https://www.globalxetfs.com/funds/copx/"},
+    "QYLD": {"issuer": "globalx", "name": "Global X Nasdaq 100 Covered Call ETF", "url": "https://www.globalxetfs.com/funds/qyld/"},
+    "SPY": {"issuer": "spdr", "name": "State Street SPDR S&P 500 ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"},
+    "SDY": {"issuer": "spdr", "name": "State Street SPDR S&P Dividend ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-sdy.xlsx"},
+    "XSD": {"issuer": "spdr", "name": "State Street SPDR S&P Semiconductor ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xsd.xlsx"},
+    "XBI": {"issuer": "spdr", "name": "State Street SPDR S&P Biotech ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xbi.xlsx"},
+    "XLE": {"issuer": "spdr", "name": "State Street SPDR Energy Select Sector ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"},
+    "XOP": {"issuer": "spdr", "name": "State Street SPDR S&P Oil & Gas Exploration & Production ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xop.xlsx"},
+    "XLB": {"issuer": "spdr", "name": "State Street SPDR Materials Select Sector ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlb.xlsx"},
+    "XME": {"issuer": "spdr", "name": "State Street SPDR S&P Metals & Mining ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xme.xlsx"},
+    "XAR": {"issuer": "spdr", "name": "State Street SPDR S&P Aerospace & Defense ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"},
+    "ROKT": {"issuer": "spdr", "name": "State Street SPDR S&P Kensho Final Frontiers ETF", "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-rokt.xlsx"},
+    "OZEM": {"issuer": "roundhill", "name": "Roundhill GLP-1 and Weight Loss ETF", "url": "https://www.roundhillinvestments.com/etf/ozem/", "optional": true},
+    "TAN": {"issuer": "invesco", "name": "Invesco Solar ETF", "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138G706/holdings/fund?idType=cusip&productType=ETF", "optional": true},
+    "DRNZ": {"issuer": "rex", "name": "REX Drone ETF", "url": "https://www.rexshares.com/drnz/", "optional": true}
+  },
+  "themes": {
+    "aiinfra": {"label": "AI & technology", "funds": ["AIQ"], "scopeNote": "Broad AI and technology basket; not solely AI infrastructure."},
+    "biotech": {"label": "Biotechnology", "funds": ["XBI"]},
+    "boomer": {"label": "Dividend aristocrats", "funds": ["SDY"], "scopeNote": "Dividend-stock proxy; not a demographic classification."},
+    "china": {"label": "China consumer ADRs", "funds": ["CHIQ"], "scopeNote": "US-listed equity subset of a China consumer fund; overseas listings are excluded."},
+    "crypto": {"label": "Blockchain companies", "funds": ["BKCH"], "scopeNote": "Equities only; not spot crypto."},
+    "cyber": {"label": "Cybersecurity", "funds": ["BUG"]},
+    "datacenter": {"label": "Data centers & digital infrastructure", "funds": ["DTCR"]},
+    "defense": {"label": "Aerospace & defense technology", "funds": ["XAR", "SHLD"]},
+    "energy": {"label": "Energy", "funds": ["XLE", "XOP"]},
+    "ev": {"label": "Autonomous & electric vehicles", "funds": ["DRIV"]},
+    "fintech": {"label": "Financial technology", "funds": ["FINX"]},
+    "gaming": {"label": "Video games & esports", "funds": ["HERO"]},
+    "materials": {"label": "Materials", "funds": ["XLB"]},
+    "metals": {"label": "Metals & mining", "funds": ["XME", "COPX"]},
+    "ndx": {"label": "Nasdaq 100 equities", "funds": ["QYLD"], "scopeNote": "Equity holdings only; written index options are excluded."},
+    "nuclear": {"label": "Uranium & nuclear inputs", "funds": ["URA"], "scopeNote": "Uranium supply-chain proxy; not all nuclear utilities."},
+    "quantum": {"label": "AI semiconductors & quantum", "funds": ["CHPX"], "scopeNote": "Combined fund; not a pure quantum basket."},
+    "robotics": {"label": "Robotics & AI", "funds": ["BOTZ"]},
+    "semi": {"label": "Semiconductors", "funds": ["XSD"]},
+    "software": {"label": "Cloud computing", "funds": ["CLOU"], "scopeNote": "Cloud proxy; not all software."},
+    "space": {"label": "Space & other frontiers", "funds": ["ROKT"], "scopeNote": "Fund also includes deep-sea exploration; not a pure space basket."},
+    "spx": {"label": "S&P 500", "funds": ["SPY"]},
+    "storage": {"label": "Lithium & batteries", "funds": ["LIT"], "scopeNote": "Battery supply-chain proxy; not all energy storage."},
+    "streaming": {"label": "Social & digital media", "funds": ["SOCL"], "scopeNote": "Social-media proxy; not a pure streaming basket."},
+    "glp1": {"label": "GLP-1 & weight loss", "funds": ["OZEM"], "scopeNote": "Conservatively routed US-style equity subset of Roundhill OZEM; foreign and ambiguous listings, cash and derivatives are excluded with counts."},
+    "solar": {"label": "Solar", "funds": ["TAN"], "scopeNote": "Conservatively routed US-style equity subset of Invesco TAN; foreign and ambiguous listings and non-equities are excluded with counts."},
+    "drones": {"label": "Drones & defense suppliers", "funds": ["DRNZ"], "scopeNote": "Conservatively routed US-style equity subset of REX DRNZ; also includes broad defense suppliers, not only drone manufacturers. Foreign and ambiguous listings and non-equities are excluded with counts."},
+    "mag7": {
+      "label": "Magnificent Seven",
+      "funds": [],
+      "membershipType": "fixed",
+      "scopeNote": "Fixed public seven-company list, with Alphabet represented by GOOGL.",
+      "members": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://investor.apple.com/"
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://www.microsoft.com/en-us/Investor/"
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://abc.xyz/investor/"
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://ir.aboutamazon.com/"
+        },
+        {
+          "symbol": "META",
+          "name": "Meta",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://investor.atmeta.com/"
+        },
+        {
+          "symbol": "NVDA",
+          "name": "Nvidia",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://investor.nvidia.com/"
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla",
+          "reason": "Member of the approved fixed seven-company list.",
+          "sourceUrl": "https://ir.tesla.com/"
+        }
+      ]
+    },
+    "favorites": {"label": "Favorites", "funds": [], "runtime": "favorites", "scopeNote": "Private Favorites are read only at runtime from the existing guarded owner watchlist; unsupported identities remain visible."},
+    "memory": {
+      "label": "Memory",
+      "funds": [],
+      "membershipType": "desk-curated",
+      "scopeNote": "Desk-curated memory chips, memory interfaces and flash controllers.",
+      "members": [
+        {
+          "symbol": "MU",
+          "name": "Micron",
+          "reason": "Makes DRAM, high-bandwidth memory and NAND flash.",
+          "sourceUrl": "https://www.micron.com/products"
+        },
+        {
+          "symbol": "SNDK",
+          "name": "Sandisk",
+          "reason": "Develops NAND flash memory and flash storage products.",
+          "sourceUrl": "https://www.sandisk.com/company/about-us"
+        },
+        {
+          "symbol": "RMBS",
+          "name": "Rambus",
+          "reason": "Supplies memory-interface chips and memory-controller intellectual property.",
+          "sourceUrl": "https://www.rambus.com/memory-interface-chips/"
+        },
+        {
+          "symbol": "SIMO",
+          "name": "Silicon Motion",
+          "reason": "Designs NAND flash controllers for solid-state storage.",
+          "sourceUrl": "https://www.siliconmotion.com/company/overview"
+        },
+        {
+          "symbol": "MRAM",
+          "name": "Everspin",
+          "reason": "Makes magnetoresistive random-access memory.",
+          "sourceUrl": "https://www.everspin.com/products"
+        }
+      ]
+    },
+    "photonics": {
+      "label": "Photonics",
+      "funds": [],
+      "membershipType": "desk-curated",
+      "scopeNote": "Desk-curated optics, including Ciena optical networking, Fabrinet optical module manufacturing and Corning data-center fiber; not a pure laser basket.",
+      "members": [
+        {
+          "symbol": "COHR",
+          "name": "Coherent",
+          "reason": "Makes optical transceivers for communications networks.",
+          "sourceUrl": "https://www.coherent.com/networking/transceivers"
+        },
+        {
+          "symbol": "LITE",
+          "name": "Lumentum",
+          "reason": "Makes lasers, optical transceivers and optical circuit switches.",
+          "sourceUrl": "https://www.lumentum.com/"
+        },
+        {
+          "symbol": "AAOI",
+          "name": "Applied Optoelectronics",
+          "reason": "Makes lasers, optical components and fiber-optic transceivers.",
+          "sourceUrl": "https://ao-inc.com/about-us/"
+        },
+        {
+          "symbol": "IPGP",
+          "name": "IPG Photonics",
+          "reason": "Makes fiber lasers and optical beam-delivery components.",
+          "sourceUrl": "https://www.ipgphotonics.com/en-us/products"
+        },
+        {
+          "symbol": "POET",
+          "name": "POET Technologies",
+          "reason": "Develops optical engines using an integrated electronics-and-photonics platform.",
+          "sourceUrl": "https://www.poet-technologies.com/products"
+        },
+        {
+          "symbol": "CIEN",
+          "name": "Ciena",
+          "reason": "Supplies optical networking equipment for transport and data-center interconnects.",
+          "sourceUrl": "https://www.ciena.com/products"
+        },
+        {
+          "symbol": "FN",
+          "name": "Fabrinet",
+          "reason": "Manufactures optical components and modules for communications equipment makers.",
+          "sourceUrl": "https://fabrinet.com/markets/opticalcommunications"
+        },
+        {
+          "symbol": "GLW",
+          "name": "Corning",
+          "reason": "Makes optical fiber and connectivity products for data centers.",
+          "sourceUrl": "https://www.corning.com/data-center/worldwide/en/home.html"
+        }
+      ]
+    }
+  },
+  "unsupportedThemes": {}
+}
